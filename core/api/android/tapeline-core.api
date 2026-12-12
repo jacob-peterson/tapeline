@@ -1,0 +1,79 @@
+public final class io/github/jacobpeterson/tapeline/Length : java/lang/Comparable {
+	public static final field Companion Lio/github/jacobpeterson/tapeline/Length$Companion;
+	public static final field TICKS_PER_INCH J
+	public static final field TICKS_PER_MM J
+	public static final synthetic fun box-impl (J)Lio/github/jacobpeterson/tapeline/Length;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-pWuaEgg (J)I
+	public static fun compareTo-pWuaEgg (JJ)I
+	public static fun constructor-impl (J)J
+	public static final fun div-0Hd14js (JI)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getTicks ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public static final fun minus-OnsyKmA (JJ)J
+	public static final fun plus-OnsyKmA (JJ)J
+	public static final fun roundTo-BrqUK2I (JLio/github/jacobpeterson/tapeline/Precision;Lio/github/jacobpeterson/tapeline/Rounding;)J
+	public static synthetic fun roundTo-BrqUK2I$default (JLio/github/jacobpeterson/tapeline/Precision;Lio/github/jacobpeterson/tapeline/Rounding;ILjava/lang/Object;)J
+	public static final fun times-0Hd14js (JI)J
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public static final fun unaryMinus-UXBnmZo (J)J
+	public final synthetic fun unbox-impl ()J
+}
+
+public final class io/github/jacobpeterson/tapeline/Length$Companion {
+	public final fun feetAndInches-eEBlH5Q (JJJJ)J
+	public static synthetic fun feetAndInches-eEBlH5Q$default (Lio/github/jacobpeterson/tapeline/Length$Companion;JJJJILjava/lang/Object;)J
+	public final fun getZero-UXBnmZo ()J
+	public final fun inches-SwyoWVk (JJJ)J
+	public static synthetic fun inches-SwyoWVk$default (Lio/github/jacobpeterson/tapeline/Length$Companion;JJJILjava/lang/Object;)J
+	public final fun millimetres-0Hd14js (J)J
+}
+
+public abstract interface class io/github/jacobpeterson/tapeline/Precision {
+	public static final field Companion Lio/github/jacobpeterson/tapeline/Precision$Companion;
+	public abstract fun getStepTicks ()J
+}
+
+public final class io/github/jacobpeterson/tapeline/Precision$Companion {
+	public final fun getMillimetre ()Lio/github/jacobpeterson/tapeline/Precision;
+	public final fun getSixteenth ()Lio/github/jacobpeterson/tapeline/Precision;
+}
+
+public final class io/github/jacobpeterson/tapeline/Precision$Fraction : io/github/jacobpeterson/tapeline/Precision {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lio/github/jacobpeterson/tapeline/Precision$Fraction;
+	public static synthetic fun copy$default (Lio/github/jacobpeterson/tapeline/Precision$Fraction;IILjava/lang/Object;)Lio/github/jacobpeterson/tapeline/Precision$Fraction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDenominator ()I
+	public fun getStepTicks ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/jacobpeterson/tapeline/Precision$Millimetres : io/github/jacobpeterson/tapeline/Precision {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lio/github/jacobpeterson/tapeline/Precision$Millimetres;
+	public static synthetic fun copy$default (Lio/github/jacobpeterson/tapeline/Precision$Millimetres;IILjava/lang/Object;)Lio/github/jacobpeterson/tapeline/Precision$Millimetres;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStep ()I
+	public fun getStepTicks ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/jacobpeterson/tapeline/Rounding : java/lang/Enum {
+	public static final field Down Lio/github/jacobpeterson/tapeline/Rounding;
+	public static final field Nearest Lio/github/jacobpeterson/tapeline/Rounding;
+	public static final field Up Lio/github/jacobpeterson/tapeline/Rounding;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/jacobpeterson/tapeline/Rounding;
+	public static fun values ()[Lio/github/jacobpeterson/tapeline/Rounding;
+}
+
