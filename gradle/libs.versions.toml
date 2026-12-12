@@ -1,0 +1,15 @@
+# Versions checked December 11, 2026. Renovate keeps them current.
+
+[versions]
+kotlin = "2.5.0"
+agp = "9.5.3"
+
+android-compileSdk = "37"
+android-minSdk = "26"
+
+[libraries]
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+
+[plugins]
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+androidKotlinMultiplatformLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }

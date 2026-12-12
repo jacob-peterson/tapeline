@@ -1,5 +1,7 @@
 # Tapeline
 
+[![CI](https://github.com/jacob-peterson/tapeline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jacob-peterson/tapeline/actions/workflows/ci.yml)
+
 Type and pick lengths the way people measure them, in Compose Multiplatform.
 
 Tapeline is a Kotlin Multiplatform library for entering lengths like

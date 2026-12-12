@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# A newer push to the same branch or pull request cancels the older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # Caches Gradle dependencies and build outputs. Only runs on main write
+      # to the cache, so branches and pull requests can't pollute it.
+      - uses: gradle/actions/setup-gradle@v6
+
+      # Runs the JVM, JS and Wasm tests and the public API check. Apple
+      # targets are skipped on Linux and covered by the iOS job.
+      - name: Check
+        run: ./gradlew check
+
+      - name: Upload test reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-reports
+          path: "**/build/reports/tests/"
+          if-no-files-found: ignore
+
+  ios:
+    name: iOS
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      # Pinned so a new runner default can't change the build under us.
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      # The Kotlin/Native toolchain is downloaded into ~/.konan on first use.
+      - name: Cache Kotlin/Native toolchain
+        uses: actions/cache@v6
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+
+      - name: Test on the iOS simulator
+        run: ./gradlew :tapeline-core:iosSimulatorArm64Test
