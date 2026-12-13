@@ -1,3 +1,11 @@
+public final class io/github/jacobpeterson/tapeline/ImperialStyle : java/lang/Enum {
+	public static final field DecimalInches Lio/github/jacobpeterson/tapeline/ImperialStyle;
+	public static final field FeetAndInches Lio/github/jacobpeterson/tapeline/ImperialStyle;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/jacobpeterson/tapeline/ImperialStyle;
+	public static fun values ()[Lio/github/jacobpeterson/tapeline/ImperialStyle;
+}
+
 public final class io/github/jacobpeterson/tapeline/Length : java/lang/Comparable {
 	public static final field Companion Lio/github/jacobpeterson/tapeline/Length$Companion;
 	public static final field TICKS_PER_INCH J
@@ -32,6 +40,102 @@ public final class io/github/jacobpeterson/tapeline/Length$Companion {
 	public final fun inches-SwyoWVk (JJJ)J
 	public static synthetic fun inches-SwyoWVk$default (Lio/github/jacobpeterson/tapeline/Length$Companion;JJJILjava/lang/Object;)J
 	public final fun millimetres-0Hd14js (J)J
+}
+
+public final class io/github/jacobpeterson/tapeline/LengthParser {
+	public static final field INSTANCE Lio/github/jacobpeterson/tapeline/LengthParser;
+	public final fun parse (Ljava/lang/String;Lio/github/jacobpeterson/tapeline/ParseOptions;)Lio/github/jacobpeterson/tapeline/ParseResult;
+	public static synthetic fun parse$default (Lio/github/jacobpeterson/tapeline/LengthParser;Ljava/lang/String;Lio/github/jacobpeterson/tapeline/ParseOptions;ILjava/lang/Object;)Lio/github/jacobpeterson/tapeline/ParseResult;
+}
+
+public final class io/github/jacobpeterson/tapeline/LengthUnit : java/lang/Enum {
+	public static final field Centimetres Lio/github/jacobpeterson/tapeline/LengthUnit;
+	public static final field Feet Lio/github/jacobpeterson/tapeline/LengthUnit;
+	public static final field Inches Lio/github/jacobpeterson/tapeline/LengthUnit;
+	public static final field Metres Lio/github/jacobpeterson/tapeline/LengthUnit;
+	public static final field Millimetres Lio/github/jacobpeterson/tapeline/LengthUnit;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/jacobpeterson/tapeline/LengthUnit;
+	public static fun values ()[Lio/github/jacobpeterson/tapeline/LengthUnit;
+}
+
+public final class io/github/jacobpeterson/tapeline/MeasurementFormat {
+	public fun <init> ()V
+	public fun <init> (Lio/github/jacobpeterson/tapeline/UnitSystem;Lio/github/jacobpeterson/tapeline/Precision$Fraction;Lio/github/jacobpeterson/tapeline/Precision$Millimetres;Lio/github/jacobpeterson/tapeline/ImperialStyle;Lio/github/jacobpeterson/tapeline/MetricUnit;)V
+	public synthetic fun <init> (Lio/github/jacobpeterson/tapeline/UnitSystem;Lio/github/jacobpeterson/tapeline/Precision$Fraction;Lio/github/jacobpeterson/tapeline/Precision$Millimetres;Lio/github/jacobpeterson/tapeline/ImperialStyle;Lio/github/jacobpeterson/tapeline/MetricUnit;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/jacobpeterson/tapeline/UnitSystem;
+	public final fun component2 ()Lio/github/jacobpeterson/tapeline/Precision$Fraction;
+	public final fun component3 ()Lio/github/jacobpeterson/tapeline/Precision$Millimetres;
+	public final fun component4 ()Lio/github/jacobpeterson/tapeline/ImperialStyle;
+	public final fun component5 ()Lio/github/jacobpeterson/tapeline/MetricUnit;
+	public final fun copy (Lio/github/jacobpeterson/tapeline/UnitSystem;Lio/github/jacobpeterson/tapeline/Precision$Fraction;Lio/github/jacobpeterson/tapeline/Precision$Millimetres;Lio/github/jacobpeterson/tapeline/ImperialStyle;Lio/github/jacobpeterson/tapeline/MetricUnit;)Lio/github/jacobpeterson/tapeline/MeasurementFormat;
+	public static synthetic fun copy$default (Lio/github/jacobpeterson/tapeline/MeasurementFormat;Lio/github/jacobpeterson/tapeline/UnitSystem;Lio/github/jacobpeterson/tapeline/Precision$Fraction;Lio/github/jacobpeterson/tapeline/Precision$Millimetres;Lio/github/jacobpeterson/tapeline/ImperialStyle;Lio/github/jacobpeterson/tapeline/MetricUnit;ILjava/lang/Object;)Lio/github/jacobpeterson/tapeline/MeasurementFormat;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getImperialStyle ()Lio/github/jacobpeterson/tapeline/ImperialStyle;
+	public final fun getMetricPrecision ()Lio/github/jacobpeterson/tapeline/Precision$Millimetres;
+	public final fun getMetricUnit ()Lio/github/jacobpeterson/tapeline/MetricUnit;
+	public final fun getPrecision ()Lio/github/jacobpeterson/tapeline/Precision$Fraction;
+	public final fun getSystem ()Lio/github/jacobpeterson/tapeline/UnitSystem;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/jacobpeterson/tapeline/MeasurementFormatKt {
+	public static final fun format-a-aztZE (JLio/github/jacobpeterson/tapeline/MeasurementFormat;)Ljava/lang/String;
+	public static synthetic fun format-a-aztZE$default (JLio/github/jacobpeterson/tapeline/MeasurementFormat;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class io/github/jacobpeterson/tapeline/MetricUnit : java/lang/Enum {
+	public static final field Centimetres Lio/github/jacobpeterson/tapeline/MetricUnit;
+	public static final field Metres Lio/github/jacobpeterson/tapeline/MetricUnit;
+	public static final field Millimetres Lio/github/jacobpeterson/tapeline/MetricUnit;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/jacobpeterson/tapeline/MetricUnit;
+	public static fun values ()[Lio/github/jacobpeterson/tapeline/MetricUnit;
+}
+
+public final class io/github/jacobpeterson/tapeline/ParseOptions {
+	public fun <init> ()V
+	public fun <init> (Lio/github/jacobpeterson/tapeline/Precision$Fraction;Lio/github/jacobpeterson/tapeline/Precision$Millimetres;ZLio/github/jacobpeterson/tapeline/LengthUnit;)V
+	public synthetic fun <init> (Lio/github/jacobpeterson/tapeline/Precision$Fraction;Lio/github/jacobpeterson/tapeline/Precision$Millimetres;ZLio/github/jacobpeterson/tapeline/LengthUnit;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/jacobpeterson/tapeline/Precision$Fraction;
+	public final fun component2 ()Lio/github/jacobpeterson/tapeline/Precision$Millimetres;
+	public final fun component3 ()Z
+	public final fun component4 ()Lio/github/jacobpeterson/tapeline/LengthUnit;
+	public final fun copy (Lio/github/jacobpeterson/tapeline/Precision$Fraction;Lio/github/jacobpeterson/tapeline/Precision$Millimetres;ZLio/github/jacobpeterson/tapeline/LengthUnit;)Lio/github/jacobpeterson/tapeline/ParseOptions;
+	public static synthetic fun copy$default (Lio/github/jacobpeterson/tapeline/ParseOptions;Lio/github/jacobpeterson/tapeline/Precision$Fraction;Lio/github/jacobpeterson/tapeline/Precision$Millimetres;ZLio/github/jacobpeterson/tapeline/LengthUnit;ILjava/lang/Object;)Lio/github/jacobpeterson/tapeline/ParseOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowNegative ()Z
+	public final fun getBareUnit ()Lio/github/jacobpeterson/tapeline/LengthUnit;
+	public final fun getMetricPrecision ()Lio/github/jacobpeterson/tapeline/Precision$Millimetres;
+	public final fun getPrecision ()Lio/github/jacobpeterson/tapeline/Precision$Fraction;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/jacobpeterson/tapeline/ParseResult {
+}
+
+public final class io/github/jacobpeterson/tapeline/ParseResult$Invalid : io/github/jacobpeterson/tapeline/ParseResult {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lio/github/jacobpeterson/tapeline/ParseResult$Invalid;
+	public static synthetic fun copy$default (Lio/github/jacobpeterson/tapeline/ParseResult$Invalid;IILjava/lang/Object;)Lio/github/jacobpeterson/tapeline/ParseResult$Invalid;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIndex ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/jacobpeterson/tapeline/ParseResult$Valid : io/github/jacobpeterson/tapeline/ParseResult {
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-UXBnmZo ()J
+	public final fun copy-pWuaEgg (J)Lio/github/jacobpeterson/tapeline/ParseResult$Valid;
+	public static synthetic fun copy-pWuaEgg$default (Lio/github/jacobpeterson/tapeline/ParseResult$Valid;JILjava/lang/Object;)Lio/github/jacobpeterson/tapeline/ParseResult$Valid;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLength-UXBnmZo ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public abstract interface class io/github/jacobpeterson/tapeline/Precision {
@@ -75,5 +179,13 @@ public final class io/github/jacobpeterson/tapeline/Rounding : java/lang/Enum {
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/jacobpeterson/tapeline/Rounding;
 	public static fun values ()[Lio/github/jacobpeterson/tapeline/Rounding;
+}
+
+public final class io/github/jacobpeterson/tapeline/UnitSystem : java/lang/Enum {
+	public static final field Imperial Lio/github/jacobpeterson/tapeline/UnitSystem;
+	public static final field Metric Lio/github/jacobpeterson/tapeline/UnitSystem;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/jacobpeterson/tapeline/UnitSystem;
+	public static fun values ()[Lio/github/jacobpeterson/tapeline/UnitSystem;
 }
 

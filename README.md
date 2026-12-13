@@ -110,7 +110,7 @@ These are the inputs the parser is meant to accept, shown rounded to 1/16".
 ## Planned formatting rules
 
 - Fractions reduce: `10/16` prints as `5/8`.
-- Rounding carries up: `11 31/32"` at 1/16 prints as `1' 0"`.
+- Rounding carries up: `11 31/32"` at 1/16 prints as `1'`.
 - Zero parts drop: `96"` prints as `8'`, and anything under a foot prints in
   inches only.
 - Decimal inches print up to three places with trailing zeros trimmed, like

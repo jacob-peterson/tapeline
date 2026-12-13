@@ -6,6 +6,43 @@
 // - Show declarations: true
 
 // Library unique name: <io.github.jacob-peterson:tapeline-core>
+final enum class io.github.jacobpeterson.tapeline/ImperialStyle : kotlin/Enum<io.github.jacobpeterson.tapeline/ImperialStyle> { // io.github.jacobpeterson.tapeline/ImperialStyle|null[0]
+    enum entry DecimalInches // io.github.jacobpeterson.tapeline/ImperialStyle.DecimalInches|null[0]
+    enum entry FeetAndInches // io.github.jacobpeterson.tapeline/ImperialStyle.FeetAndInches|null[0]
+
+    final val entries // io.github.jacobpeterson.tapeline/ImperialStyle.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.jacobpeterson.tapeline/ImperialStyle> // io.github.jacobpeterson.tapeline/ImperialStyle.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.jacobpeterson.tapeline/ImperialStyle // io.github.jacobpeterson.tapeline/ImperialStyle.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.jacobpeterson.tapeline/ImperialStyle> // io.github.jacobpeterson.tapeline/ImperialStyle.values|values#static(){}[0]
+}
+
+final enum class io.github.jacobpeterson.tapeline/LengthUnit : kotlin/Enum<io.github.jacobpeterson.tapeline/LengthUnit> { // io.github.jacobpeterson.tapeline/LengthUnit|null[0]
+    enum entry Centimetres // io.github.jacobpeterson.tapeline/LengthUnit.Centimetres|null[0]
+    enum entry Feet // io.github.jacobpeterson.tapeline/LengthUnit.Feet|null[0]
+    enum entry Inches // io.github.jacobpeterson.tapeline/LengthUnit.Inches|null[0]
+    enum entry Metres // io.github.jacobpeterson.tapeline/LengthUnit.Metres|null[0]
+    enum entry Millimetres // io.github.jacobpeterson.tapeline/LengthUnit.Millimetres|null[0]
+
+    final val entries // io.github.jacobpeterson.tapeline/LengthUnit.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.jacobpeterson.tapeline/LengthUnit> // io.github.jacobpeterson.tapeline/LengthUnit.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.jacobpeterson.tapeline/LengthUnit // io.github.jacobpeterson.tapeline/LengthUnit.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.jacobpeterson.tapeline/LengthUnit> // io.github.jacobpeterson.tapeline/LengthUnit.values|values#static(){}[0]
+}
+
+final enum class io.github.jacobpeterson.tapeline/MetricUnit : kotlin/Enum<io.github.jacobpeterson.tapeline/MetricUnit> { // io.github.jacobpeterson.tapeline/MetricUnit|null[0]
+    enum entry Centimetres // io.github.jacobpeterson.tapeline/MetricUnit.Centimetres|null[0]
+    enum entry Metres // io.github.jacobpeterson.tapeline/MetricUnit.Metres|null[0]
+    enum entry Millimetres // io.github.jacobpeterson.tapeline/MetricUnit.Millimetres|null[0]
+
+    final val entries // io.github.jacobpeterson.tapeline/MetricUnit.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.jacobpeterson.tapeline/MetricUnit> // io.github.jacobpeterson.tapeline/MetricUnit.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.jacobpeterson.tapeline/MetricUnit // io.github.jacobpeterson.tapeline/MetricUnit.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.jacobpeterson.tapeline/MetricUnit> // io.github.jacobpeterson.tapeline/MetricUnit.values|values#static(){}[0]
+}
+
 final enum class io.github.jacobpeterson.tapeline/Rounding : kotlin/Enum<io.github.jacobpeterson.tapeline/Rounding> { // io.github.jacobpeterson.tapeline/Rounding|null[0]
     enum entry Down // io.github.jacobpeterson.tapeline/Rounding.Down|null[0]
     enum entry Nearest // io.github.jacobpeterson.tapeline/Rounding.Nearest|null[0]
@@ -16,6 +53,45 @@ final enum class io.github.jacobpeterson.tapeline/Rounding : kotlin/Enum<io.gith
 
     final fun valueOf(kotlin/String): io.github.jacobpeterson.tapeline/Rounding // io.github.jacobpeterson.tapeline/Rounding.valueOf|valueOf#static(kotlin.String){}[0]
     final fun values(): kotlin/Array<io.github.jacobpeterson.tapeline/Rounding> // io.github.jacobpeterson.tapeline/Rounding.values|values#static(){}[0]
+}
+
+final enum class io.github.jacobpeterson.tapeline/UnitSystem : kotlin/Enum<io.github.jacobpeterson.tapeline/UnitSystem> { // io.github.jacobpeterson.tapeline/UnitSystem|null[0]
+    enum entry Imperial // io.github.jacobpeterson.tapeline/UnitSystem.Imperial|null[0]
+    enum entry Metric // io.github.jacobpeterson.tapeline/UnitSystem.Metric|null[0]
+
+    final val entries // io.github.jacobpeterson.tapeline/UnitSystem.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.jacobpeterson.tapeline/UnitSystem> // io.github.jacobpeterson.tapeline/UnitSystem.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.jacobpeterson.tapeline/UnitSystem // io.github.jacobpeterson.tapeline/UnitSystem.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.jacobpeterson.tapeline/UnitSystem> // io.github.jacobpeterson.tapeline/UnitSystem.values|values#static(){}[0]
+}
+
+sealed interface io.github.jacobpeterson.tapeline/ParseResult { // io.github.jacobpeterson.tapeline/ParseResult|null[0]
+    final class Invalid : io.github.jacobpeterson.tapeline/ParseResult { // io.github.jacobpeterson.tapeline/ParseResult.Invalid|null[0]
+        constructor <init>(kotlin/Int) // io.github.jacobpeterson.tapeline/ParseResult.Invalid.<init>|<init>(kotlin.Int){}[0]
+
+        final val index // io.github.jacobpeterson.tapeline/ParseResult.Invalid.index|{}index[0]
+            final fun <get-index>(): kotlin/Int // io.github.jacobpeterson.tapeline/ParseResult.Invalid.index.<get-index>|<get-index>(){}[0]
+
+        final fun component1(): kotlin/Int // io.github.jacobpeterson.tapeline/ParseResult.Invalid.component1|component1(){}[0]
+        final fun copy(kotlin/Int = ...): io.github.jacobpeterson.tapeline/ParseResult.Invalid // io.github.jacobpeterson.tapeline/ParseResult.Invalid.copy|copy(kotlin.Int){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jacobpeterson.tapeline/ParseResult.Invalid.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.jacobpeterson.tapeline/ParseResult.Invalid.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.jacobpeterson.tapeline/ParseResult.Invalid.toString|toString(){}[0]
+    }
+
+    final class Valid : io.github.jacobpeterson.tapeline/ParseResult { // io.github.jacobpeterson.tapeline/ParseResult.Valid|null[0]
+        constructor <init>(io.github.jacobpeterson.tapeline/Length) // io.github.jacobpeterson.tapeline/ParseResult.Valid.<init>|<init>(io.github.jacobpeterson.tapeline.Length){}[0]
+
+        final val length // io.github.jacobpeterson.tapeline/ParseResult.Valid.length|{}length[0]
+            final fun <get-length>(): io.github.jacobpeterson.tapeline/Length // io.github.jacobpeterson.tapeline/ParseResult.Valid.length.<get-length>|<get-length>(){}[0]
+
+        final fun component1(): io.github.jacobpeterson.tapeline/Length // io.github.jacobpeterson.tapeline/ParseResult.Valid.component1|component1(){}[0]
+        final fun copy(io.github.jacobpeterson.tapeline/Length = ...): io.github.jacobpeterson.tapeline/ParseResult.Valid // io.github.jacobpeterson.tapeline/ParseResult.Valid.copy|copy(io.github.jacobpeterson.tapeline.Length){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jacobpeterson.tapeline/ParseResult.Valid.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.jacobpeterson.tapeline/ParseResult.Valid.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.jacobpeterson.tapeline/ParseResult.Valid.toString|toString(){}[0]
+    }
 }
 
 sealed interface io.github.jacobpeterson.tapeline/Precision { // io.github.jacobpeterson.tapeline/Precision|null[0]
@@ -60,6 +136,53 @@ sealed interface io.github.jacobpeterson.tapeline/Precision { // io.github.jacob
     }
 }
 
+final class io.github.jacobpeterson.tapeline/MeasurementFormat { // io.github.jacobpeterson.tapeline/MeasurementFormat|null[0]
+    constructor <init>(io.github.jacobpeterson.tapeline/UnitSystem = ..., io.github.jacobpeterson.tapeline/Precision.Fraction = ..., io.github.jacobpeterson.tapeline/Precision.Millimetres = ..., io.github.jacobpeterson.tapeline/ImperialStyle = ..., io.github.jacobpeterson.tapeline/MetricUnit = ...) // io.github.jacobpeterson.tapeline/MeasurementFormat.<init>|<init>(io.github.jacobpeterson.tapeline.UnitSystem;io.github.jacobpeterson.tapeline.Precision.Fraction;io.github.jacobpeterson.tapeline.Precision.Millimetres;io.github.jacobpeterson.tapeline.ImperialStyle;io.github.jacobpeterson.tapeline.MetricUnit){}[0]
+
+    final val imperialStyle // io.github.jacobpeterson.tapeline/MeasurementFormat.imperialStyle|{}imperialStyle[0]
+        final fun <get-imperialStyle>(): io.github.jacobpeterson.tapeline/ImperialStyle // io.github.jacobpeterson.tapeline/MeasurementFormat.imperialStyle.<get-imperialStyle>|<get-imperialStyle>(){}[0]
+    final val metricPrecision // io.github.jacobpeterson.tapeline/MeasurementFormat.metricPrecision|{}metricPrecision[0]
+        final fun <get-metricPrecision>(): io.github.jacobpeterson.tapeline/Precision.Millimetres // io.github.jacobpeterson.tapeline/MeasurementFormat.metricPrecision.<get-metricPrecision>|<get-metricPrecision>(){}[0]
+    final val metricUnit // io.github.jacobpeterson.tapeline/MeasurementFormat.metricUnit|{}metricUnit[0]
+        final fun <get-metricUnit>(): io.github.jacobpeterson.tapeline/MetricUnit // io.github.jacobpeterson.tapeline/MeasurementFormat.metricUnit.<get-metricUnit>|<get-metricUnit>(){}[0]
+    final val precision // io.github.jacobpeterson.tapeline/MeasurementFormat.precision|{}precision[0]
+        final fun <get-precision>(): io.github.jacobpeterson.tapeline/Precision.Fraction // io.github.jacobpeterson.tapeline/MeasurementFormat.precision.<get-precision>|<get-precision>(){}[0]
+    final val system // io.github.jacobpeterson.tapeline/MeasurementFormat.system|{}system[0]
+        final fun <get-system>(): io.github.jacobpeterson.tapeline/UnitSystem // io.github.jacobpeterson.tapeline/MeasurementFormat.system.<get-system>|<get-system>(){}[0]
+
+    final fun component1(): io.github.jacobpeterson.tapeline/UnitSystem // io.github.jacobpeterson.tapeline/MeasurementFormat.component1|component1(){}[0]
+    final fun component2(): io.github.jacobpeterson.tapeline/Precision.Fraction // io.github.jacobpeterson.tapeline/MeasurementFormat.component2|component2(){}[0]
+    final fun component3(): io.github.jacobpeterson.tapeline/Precision.Millimetres // io.github.jacobpeterson.tapeline/MeasurementFormat.component3|component3(){}[0]
+    final fun component4(): io.github.jacobpeterson.tapeline/ImperialStyle // io.github.jacobpeterson.tapeline/MeasurementFormat.component4|component4(){}[0]
+    final fun component5(): io.github.jacobpeterson.tapeline/MetricUnit // io.github.jacobpeterson.tapeline/MeasurementFormat.component5|component5(){}[0]
+    final fun copy(io.github.jacobpeterson.tapeline/UnitSystem = ..., io.github.jacobpeterson.tapeline/Precision.Fraction = ..., io.github.jacobpeterson.tapeline/Precision.Millimetres = ..., io.github.jacobpeterson.tapeline/ImperialStyle = ..., io.github.jacobpeterson.tapeline/MetricUnit = ...): io.github.jacobpeterson.tapeline/MeasurementFormat // io.github.jacobpeterson.tapeline/MeasurementFormat.copy|copy(io.github.jacobpeterson.tapeline.UnitSystem;io.github.jacobpeterson.tapeline.Precision.Fraction;io.github.jacobpeterson.tapeline.Precision.Millimetres;io.github.jacobpeterson.tapeline.ImperialStyle;io.github.jacobpeterson.tapeline.MetricUnit){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jacobpeterson.tapeline/MeasurementFormat.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.jacobpeterson.tapeline/MeasurementFormat.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.jacobpeterson.tapeline/MeasurementFormat.toString|toString(){}[0]
+}
+
+final class io.github.jacobpeterson.tapeline/ParseOptions { // io.github.jacobpeterson.tapeline/ParseOptions|null[0]
+    constructor <init>(io.github.jacobpeterson.tapeline/Precision.Fraction = ..., io.github.jacobpeterson.tapeline/Precision.Millimetres = ..., kotlin/Boolean = ..., io.github.jacobpeterson.tapeline/LengthUnit = ...) // io.github.jacobpeterson.tapeline/ParseOptions.<init>|<init>(io.github.jacobpeterson.tapeline.Precision.Fraction;io.github.jacobpeterson.tapeline.Precision.Millimetres;kotlin.Boolean;io.github.jacobpeterson.tapeline.LengthUnit){}[0]
+
+    final val allowNegative // io.github.jacobpeterson.tapeline/ParseOptions.allowNegative|{}allowNegative[0]
+        final fun <get-allowNegative>(): kotlin/Boolean // io.github.jacobpeterson.tapeline/ParseOptions.allowNegative.<get-allowNegative>|<get-allowNegative>(){}[0]
+    final val bareUnit // io.github.jacobpeterson.tapeline/ParseOptions.bareUnit|{}bareUnit[0]
+        final fun <get-bareUnit>(): io.github.jacobpeterson.tapeline/LengthUnit // io.github.jacobpeterson.tapeline/ParseOptions.bareUnit.<get-bareUnit>|<get-bareUnit>(){}[0]
+    final val metricPrecision // io.github.jacobpeterson.tapeline/ParseOptions.metricPrecision|{}metricPrecision[0]
+        final fun <get-metricPrecision>(): io.github.jacobpeterson.tapeline/Precision.Millimetres // io.github.jacobpeterson.tapeline/ParseOptions.metricPrecision.<get-metricPrecision>|<get-metricPrecision>(){}[0]
+    final val precision // io.github.jacobpeterson.tapeline/ParseOptions.precision|{}precision[0]
+        final fun <get-precision>(): io.github.jacobpeterson.tapeline/Precision.Fraction // io.github.jacobpeterson.tapeline/ParseOptions.precision.<get-precision>|<get-precision>(){}[0]
+
+    final fun component1(): io.github.jacobpeterson.tapeline/Precision.Fraction // io.github.jacobpeterson.tapeline/ParseOptions.component1|component1(){}[0]
+    final fun component2(): io.github.jacobpeterson.tapeline/Precision.Millimetres // io.github.jacobpeterson.tapeline/ParseOptions.component2|component2(){}[0]
+    final fun component3(): kotlin/Boolean // io.github.jacobpeterson.tapeline/ParseOptions.component3|component3(){}[0]
+    final fun component4(): io.github.jacobpeterson.tapeline/LengthUnit // io.github.jacobpeterson.tapeline/ParseOptions.component4|component4(){}[0]
+    final fun copy(io.github.jacobpeterson.tapeline/Precision.Fraction = ..., io.github.jacobpeterson.tapeline/Precision.Millimetres = ..., kotlin/Boolean = ..., io.github.jacobpeterson.tapeline/LengthUnit = ...): io.github.jacobpeterson.tapeline/ParseOptions // io.github.jacobpeterson.tapeline/ParseOptions.copy|copy(io.github.jacobpeterson.tapeline.Precision.Fraction;io.github.jacobpeterson.tapeline.Precision.Millimetres;kotlin.Boolean;io.github.jacobpeterson.tapeline.LengthUnit){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jacobpeterson.tapeline/ParseOptions.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.jacobpeterson.tapeline/ParseOptions.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.jacobpeterson.tapeline/ParseOptions.toString|toString(){}[0]
+}
+
 final value class io.github.jacobpeterson.tapeline/Length : kotlin/Comparable<io.github.jacobpeterson.tapeline/Length> { // io.github.jacobpeterson.tapeline/Length|null[0]
     constructor <init>(kotlin/Long) // io.github.jacobpeterson.tapeline/Length.<init>|<init>(kotlin.Long){}[0]
 
@@ -91,3 +214,9 @@ final value class io.github.jacobpeterson.tapeline/Length : kotlin/Comparable<io
         final fun millimetres(kotlin/Long): io.github.jacobpeterson.tapeline/Length // io.github.jacobpeterson.tapeline/Length.Companion.millimetres|millimetres(kotlin.Long){}[0]
     }
 }
+
+final object io.github.jacobpeterson.tapeline/LengthParser { // io.github.jacobpeterson.tapeline/LengthParser|null[0]
+    final fun parse(kotlin/String, io.github.jacobpeterson.tapeline/ParseOptions = ...): io.github.jacobpeterson.tapeline/ParseResult // io.github.jacobpeterson.tapeline/LengthParser.parse|parse(kotlin.String;io.github.jacobpeterson.tapeline.ParseOptions){}[0]
+}
+
+final fun (io.github.jacobpeterson.tapeline/Length).io.github.jacobpeterson.tapeline/format(io.github.jacobpeterson.tapeline/MeasurementFormat = ...): kotlin/String // io.github.jacobpeterson.tapeline/format|format@io.github.jacobpeterson.tapeline.Length(io.github.jacobpeterson.tapeline.MeasurementFormat){}[0]
