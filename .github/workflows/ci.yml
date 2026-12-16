@@ -67,4 +67,4 @@ jobs:
           key: konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
 
       - name: Test on the iOS simulator
-        run: ./gradlew :tapeline-core:iosSimulatorArm64Test
+        run: ./gradlew :tapeline-core:iosSimulatorArm64Test :tapeline-compose:iosSimulatorArm64Test
