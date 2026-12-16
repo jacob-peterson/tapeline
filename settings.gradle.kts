@@ -30,9 +30,10 @@ dependencyResolutionManagement {
     }
 }
 
-include(":core")
+include(":core", ":compose")
 
 // A composite build matches a dependency to a project by group and project
-// name, so this makes "io.github.jacob-peterson:tapeline-core" resolve to
-// :core in TrimLab.
+// name, so this makes "io.github.jacob-peterson:tapeline-core" and
+// "tapeline-compose" resolve to :core and :compose in TrimLab.
 project(":core").name = "tapeline-core"
+project(":compose").name = "tapeline-compose"

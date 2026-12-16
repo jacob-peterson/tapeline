@@ -3,9 +3,11 @@
 plugins {
     alias(libs.plugins.kotlinMultiplatform) apply false
     alias(libs.plugins.androidKotlinMultiplatformLibrary) apply false
+    alias(libs.plugins.composeCompiler) apply false
+    alias(libs.plugins.composeMultiplatform) apply false
 }
 
-// Published as io.github.jacob-peterson:tapeline-core.
+// Published as io.github.jacob-peterson:tapeline-core and tapeline-compose.
 allprojects {
     group = "io.github.jacob-peterson"
     version = "0.1.0-SNAPSHOT"
