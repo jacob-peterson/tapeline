@@ -1,0 +1,137 @@
+package io.github.jacobpeterson.tapeline.compose
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.runComposeUiTest
+import io.github.jacobpeterson.tapeline.Length
+import io.github.jacobpeterson.tapeline.MeasurementFormat
+import io.github.jacobpeterson.tapeline.Precision
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+@OptIn(ExperimentalTestApi::class)
+class FractionKeypadTest {
+    private val wall = Length.feetAndInches(8, 3, 5, 8)
+
+    private fun ComposeUiTest.showKeypad(
+        state: MeasurementFieldState,
+        commits: MutableList<Length> = mutableListOf(),
+        dones: MutableList<Unit> = mutableListOf(),
+    ) {
+        setContent {
+            Column {
+                MeasurementField(state, Modifier.testTag(FIELD), onCommit = { commits += it })
+                FractionKeypad(state, onDone = { dones += Unit })
+            }
+        }
+    }
+
+    private fun key(label: String): SemanticsMatcher =
+        hasText(label) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
+
+    private fun ComposeUiTest.tap(vararg labels: String) {
+        for (label in labels) onNode(key(label)).performClick()
+    }
+
+    private val MeasurementFieldState.shown: String get() = text.text.toString()
+
+    @Test
+    fun eightFeetThreeAndFiveEighthsTakesFiveTaps() = runComposeUiTest {
+        val state = MeasurementFieldState()
+        val commits = mutableListOf<Length>()
+        val dones = mutableListOf<Unit>()
+        showKeypad(state, commits, dones)
+        onNodeWithTag(FIELD).requestFocus()
+        tap("8", "'", "3", "5/8")
+        assertEquals("8' 3 5/8", state.shown)
+        onNodeWithTag(FIELD).assertIsFocused()
+        tap("Done")
+        onNodeWithTag(FIELD).assertTextEquals("8' 3 5/8\"", includeEditableText = true)
+        onNodeWithTag(FIELD).assertIsNotFocused()
+        assertEquals(wall, state.value)
+        assertEquals(listOf(wall), commits)
+        assertEquals(1, dones.size)
+    }
+
+    @Test
+    fun inchSpaceAndZeroKeysTypeTheirCharacters() = runComposeUiTest {
+        val state = MeasurementFieldState()
+        showKeypad(state)
+        tap("1", "0", "\"", "Space", "4", "6", "7", "9", "2")
+        assertEquals("10\" 46792", state.shown)
+    }
+
+    @Test
+    fun backspaceDeletesTheLastCharacter() = runComposeUiTest {
+        val state = MeasurementFieldState()
+        showKeypad(state)
+        tap("8", "'", "⌫")
+        assertEquals("8'", state.shown)
+        tap("⌫", "⌫", "⌫")
+        assertEquals("", state.shown)
+    }
+
+    @Test
+    fun aFractionAfterASpaceOrFootMarkAddsNoSpace() = runComposeUiTest {
+        val state = MeasurementFieldState()
+        showKeypad(state)
+        tap("3", "Space", "1/2")
+        assertEquals("3 1/2", state.shown)
+        state.setValue(null)
+        tap("2", "'", "3/4")
+        assertEquals("2' 3/4", state.shown)
+    }
+
+    @Test
+    fun sixteenthsScrollIntoView() = runComposeUiTest {
+        val state = MeasurementFieldState()
+        showKeypad(state)
+        onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange))
+            .performScrollToNode(key("15/16"))
+        tap("4", "15/16")
+        assertEquals("4 15/16", state.shown)
+    }
+
+    @Test
+    fun aCoarserPrecisionShowsFewerFractions() = runComposeUiTest {
+        val state = MeasurementFieldState(format = MeasurementFormat(precision = Precision.Fraction(4)))
+        showKeypad(state)
+        onNode(key("3/4")).assertExists()
+        onNode(key("1/8")).assertDoesNotExist()
+        onNode(key("1/16")).assertDoesNotExist()
+    }
+
+    @Test
+    fun eighthsComeFirstAndFinerFractionsScroll() {
+        val sixteenths = fractionKeys(16)
+        assertEquals(listOf("1/8", "1/4", "3/8", "1/2", "5/8", "3/4", "7/8"), sixteenths.front.map { it.label })
+        assertEquals((1..15 step 2).map { "$it/16" }, sixteenths.scrolling.map { it.label })
+
+        val halves = fractionKeys(2)
+        assertEquals(listOf("1/2"), halves.front.map { it.label })
+        assertEquals(emptyList(), halves.scrolling)
+
+        val sixtyFourths = fractionKeys(64)
+        assertEquals(7, sixtyFourths.front.size)
+        assertEquals(listOf("1/64", "1/32", "3/64", "1/16"), sixtyFourths.scrolling.take(4).map { it.label })
+        assertEquals(56, sixtyFourths.scrolling.size)
+    }
+
+    private companion object {
+        const val FIELD = "field"
+    }
+}
