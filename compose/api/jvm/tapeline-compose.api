@@ -1,3 +1,7 @@
+public final class io/github/jacobpeterson/tapeline/compose/MeasurementFieldKt {
+	public static final fun MeasurementField (Lio/github/jacobpeterson/tapeline/compose/MeasurementFieldState;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;ZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class io/github/jacobpeterson/tapeline/compose/MeasurementFieldState {
 	public static final field $stable I
 	public synthetic fun <init> (Lio/github/jacobpeterson/tapeline/Length;Lio/github/jacobpeterson/tapeline/MeasurementFormat;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
