@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
@@ -23,6 +25,7 @@ public fun FractionKeypad(
     onDone: () -> Unit = {},
 ) {
     val focusManager = LocalFocusManager.current
+    val fractions = fractionKeys(state.format.precision.denominator)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(KeySpacing)) {
         KeyRow {
             for (digit in "123") Key(digit.toString()) { state.text.insert(digit.toString()) }
@@ -43,6 +46,16 @@ public fun FractionKeypad(
                 state.commit()
                 focusManager.clearFocus()
                 onDone()
+            }
+        }
+        KeyRow {
+            for (fraction in fractions.front) Key(fraction.label) { state.text.insertFraction(fraction) }
+        }
+        if (fractions.scrolling.isNotEmpty()) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(KeySpacing)) {
+                items(fractions.scrolling, key = { it.label }) { fraction ->
+                    Key(fraction.label, Modifier) { state.text.insertFraction(fraction) }
+                }
             }
         }
     }
@@ -77,6 +90,11 @@ internal fun TextFieldState.insert(keys: String) {
     }
 }
 
+internal fun TextFieldState.insertFraction(fraction: FractionKey) {
+    val before = text.getOrNull(selection.min - 1)
+    insert(if (before != null && before.isDigit()) " ${fraction.label}" else fraction.label)
+}
+
 internal fun TextFieldState.deleteBackward() {
     edit {
         val start = if (selection.collapsed) (selection.start - 1).coerceAtLeast(0) else selection.min
@@ -84,5 +102,29 @@ internal fun TextFieldState.deleteBackward() {
         selection = TextRange(start)
     }
 }
+
+internal data class FractionKey(val numerator: Int, val denominator: Int) {
+    val label: String get() = "$numerator/$denominator"
+}
+
+internal class FractionKeys(val front: List<FractionKey>, val scrolling: List<FractionKey>)
+
+internal fun fractionKeys(denominator: Int): FractionKeys {
+    val all = (1 until denominator).map { reduced(it, denominator) }
+    val (front, scrolling) = all.partition { it.denominator <= FRONT_DENOMINATOR }
+    return FractionKeys(front, scrolling)
+}
+
+private fun reduced(numerator: Int, denominator: Int): FractionKey {
+    var n = numerator
+    var d = denominator
+    while (n % 2 == 0 && d % 2 == 0) {
+        n /= 2
+        d /= 2
+    }
+    return FractionKey(n, d)
+}
+
+private const val FRONT_DENOMINATOR = 8
 
 private val KeySpacing = 6.dp
