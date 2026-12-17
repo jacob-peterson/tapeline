@@ -1,0 +1,19 @@
+public final class io/github/jacobpeterson/tapeline/compose/MeasurementFieldState {
+	public static final field $stable I
+	public synthetic fun <init> (Lio/github/jacobpeterson/tapeline/Length;Lio/github/jacobpeterson/tapeline/MeasurementFormat;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/jacobpeterson/tapeline/Length;Lio/github/jacobpeterson/tapeline/MeasurementFormat;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun commit ()V
+	public final fun getError ()Lio/github/jacobpeterson/tapeline/ParseResult$Invalid;
+	public final fun getFormat ()Lio/github/jacobpeterson/tapeline/MeasurementFormat;
+	public final fun getRoundedText ()Ljava/lang/String;
+	public final fun getText ()Landroidx/compose/foundation/text/input/TextFieldState;
+	public final fun getValue-cBEmb5M ()Lio/github/jacobpeterson/tapeline/Length;
+	public final fun getWasRounded ()Z
+	public final fun setFormat (Lio/github/jacobpeterson/tapeline/MeasurementFormat;)V
+	public final fun setValue-4dqw78U (Lio/github/jacobpeterson/tapeline/Length;)V
+}
+
+public final class io/github/jacobpeterson/tapeline/compose/MeasurementFieldStateKt {
+	public static final fun rememberMeasurementFieldState-kWaILSA (Lio/github/jacobpeterson/tapeline/Length;Lio/github/jacobpeterson/tapeline/MeasurementFormat;Landroidx/compose/runtime/Composer;II)Lio/github/jacobpeterson/tapeline/compose/MeasurementFieldState;
+}
+

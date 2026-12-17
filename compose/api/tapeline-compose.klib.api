@@ -1,0 +1,34 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.jacob-peterson:tapeline-compose>
+final class io.github.jacobpeterson.tapeline.compose/MeasurementFieldState { // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState|null[0]
+    constructor <init>(io.github.jacobpeterson.tapeline/Length? = ..., io.github.jacobpeterson.tapeline/MeasurementFormat = ...) // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.<init>|<init>(io.github.jacobpeterson.tapeline.Length?;io.github.jacobpeterson.tapeline.MeasurementFormat){}[0]
+
+    final val error // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.error|{}error[0]
+        final fun <get-error>(): io.github.jacobpeterson.tapeline/ParseResult.Invalid? // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.error.<get-error>|<get-error>(){}[0]
+    final val roundedText // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.roundedText|{}roundedText[0]
+        final fun <get-roundedText>(): kotlin/String? // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.roundedText.<get-roundedText>|<get-roundedText>(){}[0]
+    final val text // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.text|{}text[0]
+        final fun <get-text>(): androidx.compose.foundation.text.input/TextFieldState // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.text.<get-text>|<get-text>(){}[0]
+    final val value // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.value|{}value[0]
+        final fun <get-value>(): io.github.jacobpeterson.tapeline/Length? // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.value.<get-value>|<get-value>(){}[0]
+    final val wasRounded // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.wasRounded|{}wasRounded[0]
+        final fun <get-wasRounded>(): kotlin/Boolean // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.wasRounded.<get-wasRounded>|<get-wasRounded>(){}[0]
+
+    final var format // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.format|{}format[0]
+        final fun <get-format>(): io.github.jacobpeterson.tapeline/MeasurementFormat // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.format.<get-format>|<get-format>(){}[0]
+        final fun <set-format>(io.github.jacobpeterson.tapeline/MeasurementFormat) // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.format.<set-format>|<set-format>(io.github.jacobpeterson.tapeline.MeasurementFormat){}[0]
+
+    final fun commit() // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.commit|commit(){}[0]
+    final fun setValue(io.github.jacobpeterson.tapeline/Length?) // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.setValue|setValue(io.github.jacobpeterson.tapeline.Length?){}[0]
+}
+
+final val io.github.jacobpeterson.tapeline.compose/io_github_jacobpeterson_tapeline_compose_MeasurementFieldState$stableprop // io.github.jacobpeterson.tapeline.compose/io_github_jacobpeterson_tapeline_compose_MeasurementFieldState$stableprop|#static{}io_github_jacobpeterson_tapeline_compose_MeasurementFieldState$stableprop[0]
+
+final fun io.github.jacobpeterson.tapeline.compose/io_github_jacobpeterson_tapeline_compose_MeasurementFieldState$stableprop_getter(): kotlin/Int // io.github.jacobpeterson.tapeline.compose/io_github_jacobpeterson_tapeline_compose_MeasurementFieldState$stableprop_getter|io_github_jacobpeterson_tapeline_compose_MeasurementFieldState$stableprop_getter(){}[0]
+final fun io.github.jacobpeterson.tapeline.compose/rememberMeasurementFieldState(io.github.jacobpeterson.tapeline/Length?, io.github.jacobpeterson.tapeline/MeasurementFormat?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): io.github.jacobpeterson.tapeline.compose/MeasurementFieldState // io.github.jacobpeterson.tapeline.compose/rememberMeasurementFieldState|rememberMeasurementFieldState(io.github.jacobpeterson.tapeline.Length?;io.github.jacobpeterson.tapeline.MeasurementFormat?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
