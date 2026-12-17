@@ -93,4 +93,19 @@ class LengthParserTest {
         assertEquals(0, errorIndex("9".repeat(20)))
         assertEquals(0, errorIndex("999999999999999 m"))
     }
+
+    @Test
+    fun saysWhenItRounded() {
+        fun rounded(text: String, options: ParseOptions = ParseOptions()) =
+            (LengthParser.parse(text, options) as ParseResult.Valid).wasRounded
+
+        assertEquals(false, rounded("8' 3 5/8\""))
+        assertEquals(false, rounded("99.625\""))
+        assertEquals(false, rounded("2445 mm"))
+        assertEquals(true, rounded("3 21/32\""))
+        assertEquals(true, rounded("3 1/256\""))
+        assertEquals(true, rounded("2444.5 mm"))
+        assertEquals(true, rounded("99.6251\""))
+        assertEquals(false, rounded("3 21/32\"", ParseOptions(precision = Precision.Fraction(32))))
+    }
 }

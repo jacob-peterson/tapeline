@@ -11,8 +11,11 @@ public enum class LengthUnit(internal val ticks: Long, internal val isMetric: Bo
 
 /** The outcome of [LengthParser.parse]. */
 public sealed interface ParseResult {
-    /** The text was a length. [length] is already rounded to the requested precision. */
-    public data class Valid(val length: Length) : ParseResult
+    /**
+     * The text was a length. [length] is already rounded to the requested
+     * precision, and [wasRounded] says whether that changed it.
+     */
+    public data class Valid(val length: Length, val wasRounded: Boolean) : ParseResult
 
     /** The text was not a length. [index] is the index of the first character that can't be read. */
     public data class Invalid(val index: Int) : ParseResult
@@ -38,7 +41,7 @@ public object LengthParser {
     /** Reads [text] as a length, or says where it stopped making sense. */
     public fun parse(text: String, options: ParseOptions = ParseOptions()): ParseResult =
         try {
-            ParseResult.Valid(Reader(text, options).readLength())
+            Reader(text, options).readLength()
         } catch (failure: Failure) {
             ParseResult.Invalid(failure.index)
         }
@@ -54,7 +57,7 @@ private class Quantity(val num: Long, val den: Long, val start: Int, val commaAt
 private class Reader(private val text: String, private val options: ParseOptions) {
     private var pos = 0
 
-    fun readLength(): Length {
+    fun readLength(): ParseResult.Valid {
         skipSpaces()
         var negative = false
         if (pos < text.length && text[pos] in MINUS_SIGNS) {
@@ -111,7 +114,8 @@ private class Reader(private val text: String, private val options: ParseOptions
 
         val step = if (unit.isMetric) options.metricPrecision.stepTicks else options.precision.stepTicks
         val ticks = roundToStep(ticksNum, ticksDen, step, first.start)
-        return Length(if (negative) -ticks else ticks)
+        val exact = ticksNum % ticksDen == 0L && (ticksNum / ticksDen) % step == 0L
+        return ParseResult.Valid(Length(if (negative) -ticks else ticks), wasRounded = !exact)
     }
 
     /** A number with an optional fraction after it: `3`, `3.5`, `5/8`, `3 5/8` or `3-5/8`. */

@@ -81,13 +81,16 @@ sealed interface io.github.jacobpeterson.tapeline/ParseResult { // io.github.jac
     }
 
     final class Valid : io.github.jacobpeterson.tapeline/ParseResult { // io.github.jacobpeterson.tapeline/ParseResult.Valid|null[0]
-        constructor <init>(io.github.jacobpeterson.tapeline/Length) // io.github.jacobpeterson.tapeline/ParseResult.Valid.<init>|<init>(io.github.jacobpeterson.tapeline.Length){}[0]
+        constructor <init>(io.github.jacobpeterson.tapeline/Length, kotlin/Boolean) // io.github.jacobpeterson.tapeline/ParseResult.Valid.<init>|<init>(io.github.jacobpeterson.tapeline.Length;kotlin.Boolean){}[0]
 
         final val length // io.github.jacobpeterson.tapeline/ParseResult.Valid.length|{}length[0]
             final fun <get-length>(): io.github.jacobpeterson.tapeline/Length // io.github.jacobpeterson.tapeline/ParseResult.Valid.length.<get-length>|<get-length>(){}[0]
+        final val wasRounded // io.github.jacobpeterson.tapeline/ParseResult.Valid.wasRounded|{}wasRounded[0]
+            final fun <get-wasRounded>(): kotlin/Boolean // io.github.jacobpeterson.tapeline/ParseResult.Valid.wasRounded.<get-wasRounded>|<get-wasRounded>(){}[0]
 
         final fun component1(): io.github.jacobpeterson.tapeline/Length // io.github.jacobpeterson.tapeline/ParseResult.Valid.component1|component1(){}[0]
-        final fun copy(io.github.jacobpeterson.tapeline/Length = ...): io.github.jacobpeterson.tapeline/ParseResult.Valid // io.github.jacobpeterson.tapeline/ParseResult.Valid.copy|copy(io.github.jacobpeterson.tapeline.Length){}[0]
+        final fun component2(): kotlin/Boolean // io.github.jacobpeterson.tapeline/ParseResult.Valid.component2|component2(){}[0]
+        final fun copy(io.github.jacobpeterson.tapeline/Length = ..., kotlin/Boolean = ...): io.github.jacobpeterson.tapeline/ParseResult.Valid // io.github.jacobpeterson.tapeline/ParseResult.Valid.copy|copy(io.github.jacobpeterson.tapeline.Length;kotlin.Boolean){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jacobpeterson.tapeline/ParseResult.Valid.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.jacobpeterson.tapeline/ParseResult.Valid.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.jacobpeterson.tapeline/ParseResult.Valid.toString|toString(){}[0]
