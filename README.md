@@ -79,7 +79,7 @@ keypad:
 
 ```kotlin
 @Composable
-fun WallWidth(onWidth: (Length) -> Unit) {
+fun WallWidth(onWidth: (Length?) -> Unit) {
     val state = rememberMeasurementFieldState(initial = Length.feetAndInches(8, 3, 5, 8))
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

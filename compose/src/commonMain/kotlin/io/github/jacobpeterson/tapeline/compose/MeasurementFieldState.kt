@@ -37,6 +37,10 @@ public class MeasurementFieldState private constructor(
 
     public var format: MeasurementFormat by mutableStateOf(format)
 
+    internal var onCommitted: (Length?) -> Unit = {}
+
+    private var committedText: String = initialText
+
     private val result: ParseResult? by derivedStateOf {
         val typed = text.text
         if (typed.isBlank()) null else LengthParser.parse(typed.toString(), this.format.parseOptions())
@@ -51,21 +55,33 @@ public class MeasurementFieldState private constructor(
     public val error: ParseResult.Invalid? get() = result as? ParseResult.Invalid
 
     public fun setValue(length: Length?) {
-        if (length == null) text.clearText() else text.setTextAndPlaceCursorAtEnd(length.format(format))
+        show(length)
+        committedText = text.text.toString()
     }
 
     public fun switchTo(system: UnitSystem) {
         val current = value
+        val wasCommitted = text.text.toString() == committedText
         format = format.copy(system = system)
-        if (current != null) setValue(current)
+        if (current != null) show(current)
+        if (wasCommitted) committedText = text.text.toString()
     }
 
     public fun commit() {
-        when (val current = result) {
-            null -> text.clearText()
-            is ParseResult.Valid -> setValue(current.length)
-            is ParseResult.Invalid -> Unit
+        val committed = when (val current = result) {
+            null -> null
+            is ParseResult.Valid -> current.length
+            is ParseResult.Invalid -> return
         }
+        show(committed)
+        val shown = text.text.toString()
+        if (shown == committedText) return
+        committedText = shown
+        onCommitted(committed)
+    }
+
+    private fun show(length: Length?) {
+        if (length == null) text.clearText() else text.setTextAndPlaceCursorAtEnd(length.format(format))
     }
 
     internal companion object {

@@ -8,6 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -30,10 +31,14 @@ public fun MeasurementField(
     modifier: Modifier = Modifier,
     label: (@Composable () -> Unit)? = null,
     useKeypad: Boolean = true,
-    onCommit: (Length) -> Unit = {},
+    onCommit: (Length?) -> Unit = {},
 ) {
     val focusManager = LocalFocusManager.current
     val currentOnCommit by rememberUpdatedState(onCommit)
+    DisposableEffect(state) {
+        state.onCommitted = { currentOnCommit(it) }
+        onDispose { state.onCommitted = {} }
+    }
     val errorColor = MaterialTheme.colorScheme.error
     val underline = remember(state, errorColor) { ErrorUnderline(state, errorColor) }
     val focus = remember { FocusEdge() }
@@ -44,10 +49,7 @@ public fun MeasurementField(
         state = state.text,
         modifier = modifier
             .onFocusChanged {
-                if (focus.lost(it.isFocused)) {
-                    state.commit()
-                    state.value?.let(currentOnCommit)
-                }
+                if (focus.lost(it.isFocused)) state.commit()
             }
             .semantics { if (spoken != null) stateDescription = spoken },
         label = label?.let { { it() } },

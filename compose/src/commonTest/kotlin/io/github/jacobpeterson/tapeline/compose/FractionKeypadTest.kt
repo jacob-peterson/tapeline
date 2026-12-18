@@ -33,7 +33,7 @@ class FractionKeypadTest {
 
     private fun ComposeUiTest.showKeypad(
         state: MeasurementFieldState,
-        commits: MutableList<Length> = mutableListOf(),
+        commits: MutableList<Length?> = mutableListOf(),
         dones: MutableList<Unit> = mutableListOf(),
     ) {
         setContent {
@@ -59,7 +59,7 @@ class FractionKeypadTest {
     @Test
     fun eightFeetThreeAndFiveEighthsTakesFiveTaps() = runComposeUiTest {
         val state = MeasurementFieldState()
-        val commits = mutableListOf<Length>()
+        val commits = mutableListOf<Length?>()
         val dones = mutableListOf<Unit>()
         showKeypad(state, commits, dones)
         onNodeWithTag(FIELD).requestFocus()
@@ -70,8 +70,27 @@ class FractionKeypadTest {
         onNodeWithTag(FIELD).assertTextEquals("8' 3 5/8\"", includeEditableText = true)
         onNodeWithTag(FIELD).assertIsNotFocused()
         assertEquals(wall, state.value)
-        assertEquals(listOf(wall), commits)
+        assertEquals(listOf<Length?>(wall), commits)
         assertEquals(1, dones.size)
+    }
+
+    @Test
+    fun doneCommitsEvenWhenTheFieldWasNeverFocused() = runComposeUiTest {
+        val state = MeasurementFieldState()
+        val commits = mutableListOf<Length?>()
+        showKeypad(state, commits)
+        tap("9", "6", "Done")
+        assertEquals("8'", state.shown)
+        assertEquals(listOf<Length?>(Length.feetAndInches(8)), commits)
+    }
+
+    @Test
+    fun doneWithInvalidTextCommitsNothing() = runComposeUiTest {
+        val state = MeasurementFieldState()
+        val commits = mutableListOf<Length?>()
+        showKeypad(state, commits)
+        tap("8", "'", "3", "Space", "5", "Done")
+        assertEquals(emptyList<Length?>(), commits)
     }
 
     @Test

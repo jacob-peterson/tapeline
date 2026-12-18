@@ -214,4 +214,45 @@ class MeasurementFieldStateTest {
         state.switchTo(UnitSystem.Imperial)
         assertEquals("8' 2 mm", state.shown)
     }
+
+    @Test
+    fun commitReportsOnlyChanges() {
+        val state = MeasurementFieldState(wall)
+        val commits = mutableListOf<Length?>()
+        state.onCommitted = { commits += it }
+        state.commit()
+        state.text.setTextAndPlaceCursorAtEnd("99 5/8")
+        state.commit()
+        state.text.setTextAndPlaceCursorAtEnd("96")
+        state.commit()
+        state.text.setTextAndPlaceCursorAtEnd(" ")
+        state.commit()
+        assertEquals(listOf(Length.feetAndInches(8), null), commits)
+    }
+
+    @Test
+    fun setValueIsNotReportedAsACommit() {
+        val state = MeasurementFieldState()
+        val commits = mutableListOf<Length?>()
+        state.onCommitted = { commits += it }
+        state.setValue(wall)
+        state.commit()
+        assertEquals(emptyList<Length?>(), commits)
+    }
+
+    @Test
+    fun anEditStaysUncommittedAcrossAUnitSwitch() {
+        val state = MeasurementFieldState(wall)
+        val commits = mutableListOf<Length?>()
+        state.onCommitted = { commits += it }
+        state.text.setTextAndPlaceCursorAtEnd("96")
+        state.switchTo(UnitSystem.Metric)
+        state.commit()
+        assertEquals(listOf<Length?>(Length.millimetres(2438)), commits)
+
+        commits.clear()
+        state.switchTo(UnitSystem.Imperial)
+        state.commit()
+        assertEquals(emptyList<Length?>(), commits)
+    }
 }

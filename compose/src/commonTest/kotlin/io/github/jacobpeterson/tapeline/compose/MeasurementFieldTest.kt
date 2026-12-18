@@ -15,6 +15,7 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.requestFocus
@@ -31,7 +32,7 @@ import kotlin.test.assertNull
 class MeasurementFieldTest {
     private val wall = Length.feetAndInches(8, 3, 5, 8)
 
-    private fun ComposeUiTest.showFields(commits: MutableList<Length>) {
+    private fun ComposeUiTest.showFields(commits: MutableList<Length?>) {
         setContent {
             Column {
                 MeasurementField(
@@ -64,44 +65,69 @@ class MeasurementFieldTest {
 
     @Test
     fun doneCommitsTheCanonicalText() = runComposeUiTest {
-        val commits = mutableListOf<Length>()
+        val commits = mutableListOf<Length?>()
         showFields(commits)
         field().performTextInput("99 5/8")
         field().performImeAction()
         field().assertTextEquals("8' 3 5/8\"", includeEditableText = true)
         field().assertIsNotFocused()
-        assertEquals(listOf(wall), commits)
+        assertEquals(listOf<Length?>(wall), commits)
     }
 
     @Test
     fun losingFocusCommits() = runComposeUiTest {
-        val commits = mutableListOf<Length>()
+        val commits = mutableListOf<Length?>()
         showFields(commits)
         field().performTextInput("8'3-5/8\"")
         field().assertIsFocused()
         onNodeWithTag(OTHER).requestFocus()
         field().assertTextEquals("8' 3 5/8\"", includeEditableText = true)
-        assertEquals(listOf(wall), commits)
+        assertEquals(listOf<Length?>(wall), commits)
     }
 
     @Test
     fun invalidTextIsKeptAndNotCommitted() = runComposeUiTest {
-        val commits = mutableListOf<Length>()
+        val commits = mutableListOf<Length?>()
         showFields(commits)
         field().performTextInput("8' 2 mm")
         field().performImeAction()
         field().assertTextEquals("8' 2 mm", includeEditableText = true)
-        assertEquals(emptyList(), commits)
+        assertEquals(emptyList<Length?>(), commits)
     }
 
     @Test
     fun blankTextIsNotCommitted() = runComposeUiTest {
-        val commits = mutableListOf<Length>()
+        val commits = mutableListOf<Length?>()
         showFields(commits)
         field().performTextInput("  ")
         field().performImeAction()
         field().assertTextEquals("", includeEditableText = true)
-        assertEquals(emptyList(), commits)
+        assertEquals(emptyList<Length?>(), commits)
+    }
+
+    @Test
+    fun clearingTheFieldCommitsNoLength() = runComposeUiTest {
+        val commits = mutableListOf<Length?>()
+        showFields(commits)
+        field().performTextInput("99 5/8")
+        field().performImeAction()
+        field().requestFocus()
+        field().performTextClearance()
+        field().performImeAction()
+        assertEquals(listOf(wall, null), commits)
+    }
+
+    @Test
+    fun leavingTheFieldUnchangedCommitsNothingNew() = runComposeUiTest {
+        val commits = mutableListOf<Length?>()
+        showFields(commits)
+        field().performTextInput("99 5/8")
+        field().performImeAction()
+        field().requestFocus()
+        field().performTextClearance()
+        field().performTextInput("8' 3 5/8\"")
+        onNodeWithTag(OTHER).requestFocus()
+        assertEquals(listOf<Length?>(wall), commits)
     }
 
     @Test
