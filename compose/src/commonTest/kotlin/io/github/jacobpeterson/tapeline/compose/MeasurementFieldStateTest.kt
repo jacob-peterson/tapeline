@@ -193,4 +193,25 @@ class MeasurementFieldStateTest {
         assertEquals("", state.shown)
         assertNull(state.value)
     }
+
+    @Test
+    fun switchingUnitsReformatsTheText() {
+        val state = MeasurementFieldState(wall)
+        state.switchTo(UnitSystem.Metric)
+        assertEquals("2530 mm", state.shown)
+        assertEquals(Length.millimetres(2530), state.value)
+        state.switchTo(UnitSystem.Imperial)
+        assertEquals("8' 3 5/8\"", state.shown)
+    }
+
+    @Test
+    fun switchingUnitsKeepsInvalidAndBlankText() {
+        val state = MeasurementFieldState()
+        state.switchTo(UnitSystem.Metric)
+        assertEquals("", state.shown)
+        assertEquals(UnitSystem.Metric, state.format.system)
+        state.type("8' 2 mm")
+        state.switchTo(UnitSystem.Imperial)
+        assertEquals("8' 2 mm", state.shown)
+    }
 }

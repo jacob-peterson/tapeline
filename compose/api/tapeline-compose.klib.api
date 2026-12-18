@@ -26,6 +26,7 @@ final class io.github.jacobpeterson.tapeline.compose/MeasurementFieldState { // 
 
     final fun commit() // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.commit|commit(){}[0]
     final fun setValue(io.github.jacobpeterson.tapeline/Length?) // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.setValue|setValue(io.github.jacobpeterson.tapeline.Length?){}[0]
+    final fun switchTo(io.github.jacobpeterson.tapeline/UnitSystem) // io.github.jacobpeterson.tapeline.compose/MeasurementFieldState.switchTo|switchTo(io.github.jacobpeterson.tapeline.UnitSystem){}[0]
 }
 
 final val io.github.jacobpeterson.tapeline.compose/io_github_jacobpeterson_tapeline_compose_MeasurementFieldState$stableprop // io.github.jacobpeterson.tapeline.compose/io_github_jacobpeterson_tapeline_compose_MeasurementFieldState$stableprop|#static{}io_github_jacobpeterson_tapeline_compose_MeasurementFieldState$stableprop[0]

@@ -10,6 +10,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
@@ -42,6 +43,9 @@ class FractionKeypadTest {
 
     private fun key(label: String): SemanticsMatcher =
         hasText(label) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
+
+    private fun toggle(label: String): SemanticsMatcher =
+        hasText(label) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected)
 
     private fun ComposeUiTest.tap(vararg labels: String) {
         for (label in labels) onNode(key(label)).performClick()
@@ -113,6 +117,35 @@ class FractionKeypadTest {
         onNode(key("3/4")).assertExists()
         onNode(key("1/8")).assertDoesNotExist()
         onNode(key("1/16")).assertDoesNotExist()
+    }
+
+    @Test
+    fun theUnitToggleReformatsTheFieldAndSwapsTheFractionRow() = runComposeUiTest {
+        val state = MeasurementFieldState()
+        showKeypad(state)
+        tap("8", "'", "3", "5/8")
+        onNode(toggle("mm")).performClick()
+        assertEquals("2530 mm", state.shown)
+        onNode(toggle("mm")).assertIsSelected()
+        onNode(key("5/8")).assertDoesNotExist()
+        onNode(key("cm")).assertExists()
+        onNode(toggle("ft-in")).performClick()
+        assertEquals("8' 3 5/8\"", state.shown)
+        onNode(key("5/8")).assertExists()
+    }
+
+    @Test
+    fun metricKeysTypeUnitsAndADecimalPoint() = runComposeUiTest {
+        val state = MeasurementFieldState()
+        showKeypad(state)
+        onNode(toggle("mm")).performClick()
+        tap("2", "4", "4", "5", "mm")
+        assertEquals("2445 mm", state.shown)
+        assertEquals(Length.millimetres(2445), state.value)
+        state.setValue(null)
+        tap("2", "4", "4", ".", "5", "cm")
+        assertEquals("244.5 cm", state.shown)
+        assertEquals(Length.millimetres(2445), state.value)
     }
 
     @Test

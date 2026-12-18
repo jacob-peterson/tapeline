@@ -9,7 +9,9 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import io.github.jacobpeterson.tapeline.Length
@@ -52,6 +54,12 @@ public class MeasurementFieldState private constructor(
         if (length == null) text.clearText() else text.setTextAndPlaceCursorAtEnd(length.format(format))
     }
 
+    public fun switchTo(system: UnitSystem) {
+        val current = value
+        format = format.copy(system = system)
+        if (current != null) setValue(current)
+    }
+
     public fun commit() {
         when (val current = result) {
             null -> text.clearText()
@@ -61,9 +69,9 @@ public class MeasurementFieldState private constructor(
     }
 
     internal companion object {
-        fun saver(format: MeasurementFormat): Saver<MeasurementFieldState, String> = Saver(
-            save = { it.text.text.toString() },
-            restore = { MeasurementFieldState(it, format) },
+        fun saver(format: MeasurementFormat): Saver<MeasurementFieldState, Any> = listSaver(
+            save = { listOf(it.text.text.toString(), it.format.system.name) },
+            restore = { (text, system) -> MeasurementFieldState(text, format.copy(system = UnitSystem.valueOf(system))) },
         )
     }
 }
@@ -76,8 +84,13 @@ public fun rememberMeasurementFieldState(
     val state = rememberSaveable(saver = MeasurementFieldState.saver(format)) {
         MeasurementFieldState(initial, format)
     }
-    SideEffect { state.format = format }
+    val passed = remember { FormatEdge(format) }
+    SideEffect { if (passed.changed(format)) state.format = format }
     return state
+}
+
+private class FormatEdge(private var last: MeasurementFormat) {
+    fun changed(format: MeasurementFormat): Boolean = (format != last).also { last = format }
 }
 
 private fun MeasurementFormat.parseOptions(): ParseOptions = ParseOptions(

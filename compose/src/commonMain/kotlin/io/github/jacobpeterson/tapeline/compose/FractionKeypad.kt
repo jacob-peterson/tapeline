@@ -10,6 +10,9 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -17,6 +20,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.dp
+import io.github.jacobpeterson.tapeline.UnitSystem
 
 @Composable
 public fun FractionKeypad(
@@ -25,40 +29,80 @@ public fun FractionKeypad(
     onDone: () -> Unit = {},
 ) {
     val focusManager = LocalFocusManager.current
-    val fractions = fractionKeys(state.format.precision.denominator)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(KeySpacing)) {
         KeyRow {
-            for (digit in "123") Key(digit.toString()) { state.text.insert(digit.toString()) }
+            for (digit in "123") DigitKey(state, digit)
             Key("'") { state.text.insert("' ") }
         }
         KeyRow {
-            for (digit in "456") Key(digit.toString()) { state.text.insert(digit.toString()) }
+            for (digit in "456") DigitKey(state, digit)
             Key("\"") { state.text.insert("\"") }
         }
         KeyRow {
-            for (digit in "789") Key(digit.toString()) { state.text.insert(digit.toString()) }
+            for (digit in "789") DigitKey(state, digit)
             Key("⌫") { state.text.deleteBackward() }
         }
         KeyRow {
             Key("Space") { state.text.insert(" ") }
-            Key("0") { state.text.insert("0") }
+            DigitKey(state, '0')
             Key("Done", weight = 2f) {
                 state.commit()
                 focusManager.clearFocus()
                 onDone()
             }
         }
-        KeyRow {
-            for (fraction in fractions.front) Key(fraction.label) { state.text.insertFraction(fraction) }
+        UnitToggle(state)
+        when (state.format.system) {
+            UnitSystem.Imperial -> FractionRows(state)
+            UnitSystem.Metric -> MetricRow(state)
         }
-        if (fractions.scrolling.isNotEmpty()) {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(KeySpacing)) {
-                items(fractions.scrolling, key = { it.label }) { fraction ->
-                    Key(fraction.label, Modifier) { state.text.insertFraction(fraction) }
-                }
+    }
+}
+
+@Composable
+private fun FractionRows(state: MeasurementFieldState) {
+    val fractions = fractionKeys(state.format.precision.denominator)
+    KeyRow {
+        for (fraction in fractions.front) {
+            Key(fraction.label) { state.text.insertAfterSpace(fraction.label) }
+        }
+    }
+    if (fractions.scrolling.isNotEmpty()) {
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(KeySpacing)) {
+            items(fractions.scrolling, key = { it.label }) { fraction ->
+                Key(fraction.label, Modifier) { state.text.insertAfterSpace(fraction.label) }
             }
         }
     }
+}
+
+@Composable
+private fun MetricRow(state: MeasurementFieldState) {
+    KeyRow {
+        Key(".") { state.text.insert(".") }
+        for (unit in MetricUnitKeys) Key(unit) { state.text.insertAfterSpace(unit) }
+    }
+}
+
+@Composable
+private fun UnitToggle(state: MeasurementFieldState) {
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+        UnitChoices.forEachIndexed { index, choice ->
+            SegmentedButton(
+                selected = state.format.system == choice.system,
+                onClick = { state.switchTo(choice.system) },
+                shape = SegmentedButtonDefaults.itemShape(index, UnitChoices.size),
+                modifier = Modifier.focusProperties { canFocus = false },
+            ) {
+                Text(choice.label, maxLines = 1)
+            }
+        }
+    }
+}
+
+@Composable
+private fun RowScope.DigitKey(state: MeasurementFieldState, digit: Char) {
+    Key(digit.toString()) { state.text.insert(digit.toString()) }
 }
 
 @Composable
@@ -90,9 +134,9 @@ internal fun TextFieldState.insert(keys: String) {
     }
 }
 
-internal fun TextFieldState.insertFraction(fraction: FractionKey) {
+internal fun TextFieldState.insertAfterSpace(keys: String) {
     val before = text.getOrNull(selection.min - 1)
-    insert(if (before != null && before.isDigit()) " ${fraction.label}" else fraction.label)
+    insert(if (before != null && before.isDigit()) " $keys" else keys)
 }
 
 internal fun TextFieldState.deleteBackward() {
@@ -124,6 +168,15 @@ private fun reduced(numerator: Int, denominator: Int): FractionKey {
     }
     return FractionKey(n, d)
 }
+
+private val MetricUnitKeys = listOf("mm", "cm", "m")
+
+private class UnitChoice(val system: UnitSystem, val label: String)
+
+private val UnitChoices = listOf(
+    UnitChoice(UnitSystem.Imperial, "ft-in"),
+    UnitChoice(UnitSystem.Metric, "mm"),
+)
 
 private const val FRONT_DENOMINATOR = 8
 

@@ -19,6 +19,7 @@ public final class io/github/jacobpeterson/tapeline/compose/MeasurementFieldStat
 	public final fun getWasRounded ()Z
 	public final fun setFormat (Lio/github/jacobpeterson/tapeline/MeasurementFormat;)V
 	public final fun setValue-4dqw78U (Lio/github/jacobpeterson/tapeline/Length;)V
+	public final fun switchTo (Lio/github/jacobpeterson/tapeline/UnitSystem;)V
 }
 
 public final class io/github/jacobpeterson/tapeline/compose/MeasurementFieldStateKt {
