@@ -183,6 +183,11 @@ public final class io/github/jacobpeterson/tapeline/Rounding : java/lang/Enum {
 	public static fun values ()[Lio/github/jacobpeterson/tapeline/Rounding;
 }
 
+public final class io/github/jacobpeterson/tapeline/SpokenKt {
+	public static final fun spoken-a-aztZE (JLio/github/jacobpeterson/tapeline/MeasurementFormat;)Ljava/lang/String;
+	public static synthetic fun spoken-a-aztZE$default (JLio/github/jacobpeterson/tapeline/MeasurementFormat;ILjava/lang/Object;)Ljava/lang/String;
+}
+
 public final class io/github/jacobpeterson/tapeline/UnitSystem : java/lang/Enum {
 	public static final field Imperial Lio/github/jacobpeterson/tapeline/UnitSystem;
 	public static final field Metric Lio/github/jacobpeterson/tapeline/UnitSystem;

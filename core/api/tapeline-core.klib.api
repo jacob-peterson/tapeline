@@ -223,3 +223,4 @@ final object io.github.jacobpeterson.tapeline/LengthParser { // io.github.jacobp
 }
 
 final fun (io.github.jacobpeterson.tapeline/Length).io.github.jacobpeterson.tapeline/format(io.github.jacobpeterson.tapeline/MeasurementFormat = ...): kotlin/String // io.github.jacobpeterson.tapeline/format|format@io.github.jacobpeterson.tapeline.Length(io.github.jacobpeterson.tapeline.MeasurementFormat){}[0]
+final fun (io.github.jacobpeterson.tapeline/Length).io.github.jacobpeterson.tapeline/spoken(io.github.jacobpeterson.tapeline/MeasurementFormat = ...): kotlin/String // io.github.jacobpeterson.tapeline/spoken|spoken@io.github.jacobpeterson.tapeline.Length(io.github.jacobpeterson.tapeline.MeasurementFormat){}[0]
