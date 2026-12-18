@@ -5,9 +5,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsSelected
@@ -23,6 +25,7 @@ import io.github.jacobpeterson.tapeline.MeasurementFormat
 import io.github.jacobpeterson.tapeline.Precision
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
 class FractionKeypadTest {
@@ -146,6 +149,27 @@ class FractionKeypadTest {
         tap("2", "4", "4", ".", "5", "cm")
         assertEquals("244.5 cm", state.shown)
         assertEquals(Length.millimetres(2445), state.value)
+    }
+
+    @Test
+    fun everyKeyHasASpokenLabel() = runComposeUiTest {
+        showKeypad(MeasurementFieldState())
+        onNode(key("5/8")).assertContentDescriptionEquals("5 eighths of an inch")
+        onNode(key("'")).assertContentDescriptionEquals("feet")
+        onNode(key("\"")).assertContentDescriptionEquals("inches")
+        onNode(key("⌫")).assertContentDescriptionEquals("backspace")
+        onNode(toggle("ft-in")).assertContentDescriptionEquals("feet and inches")
+        val buttons = onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+            .fetchSemanticsNodes()
+        assertTrue(buttons.size >= 20)
+        for (button in buttons) assertTrue(button.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty().isNotEmpty())
+    }
+
+    @Test
+    fun fractionKeysSayTheirFraction() {
+        assertEquals("1 half of an inch", FractionKey(1, 2).spoken)
+        assertEquals("15 sixteenths of an inch", FractionKey(15, 16).spoken)
+        assertEquals("1 sixty-fourth of an inch", FractionKey(1, 64).spoken)
     }
 
     @Test

@@ -18,9 +18,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.dp
+import io.github.jacobpeterson.tapeline.Length
+import io.github.jacobpeterson.tapeline.MeasurementFormat
+import io.github.jacobpeterson.tapeline.Precision
 import io.github.jacobpeterson.tapeline.UnitSystem
+import io.github.jacobpeterson.tapeline.spoken
 
 @Composable
 public fun FractionKeypad(
@@ -32,20 +38,20 @@ public fun FractionKeypad(
     Column(modifier, verticalArrangement = Arrangement.spacedBy(KeySpacing)) {
         KeyRow {
             for (digit in "123") DigitKey(state, digit)
-            Key("'") { state.text.insert("' ") }
+            Key("'", spoken = "feet") { state.text.insert("' ") }
         }
         KeyRow {
             for (digit in "456") DigitKey(state, digit)
-            Key("\"") { state.text.insert("\"") }
+            Key("\"", spoken = "inches") { state.text.insert("\"") }
         }
         KeyRow {
             for (digit in "789") DigitKey(state, digit)
-            Key("⌫") { state.text.deleteBackward() }
+            Key("⌫", spoken = "backspace") { state.text.deleteBackward() }
         }
         KeyRow {
-            Key("Space") { state.text.insert(" ") }
+            Key("Space", spoken = "space") { state.text.insert(" ") }
             DigitKey(state, '0')
-            Key("Done", weight = 2f) {
+            Key("Done", weight = 2f, spoken = "done") {
                 state.commit()
                 focusManager.clearFocus()
                 onDone()
@@ -64,13 +70,13 @@ private fun FractionRows(state: MeasurementFieldState) {
     val fractions = fractionKeys(state.format.precision.denominator)
     KeyRow {
         for (fraction in fractions.front) {
-            Key(fraction.label) { state.text.insertAfterSpace(fraction.label) }
+            Key(fraction.label, spoken = fraction.spoken) { state.text.insertAfterSpace(fraction.label) }
         }
     }
     if (fractions.scrolling.isNotEmpty()) {
         LazyRow(horizontalArrangement = Arrangement.spacedBy(KeySpacing)) {
             items(fractions.scrolling, key = { it.label }) { fraction ->
-                Key(fraction.label, Modifier) { state.text.insertAfterSpace(fraction.label) }
+                Key(fraction.label, fraction.spoken, Modifier) { state.text.insertAfterSpace(fraction.label) }
             }
         }
     }
@@ -79,8 +85,8 @@ private fun FractionRows(state: MeasurementFieldState) {
 @Composable
 private fun MetricRow(state: MeasurementFieldState) {
     KeyRow {
-        Key(".") { state.text.insert(".") }
-        for (unit in MetricUnitKeys) Key(unit) { state.text.insertAfterSpace(unit) }
+        Key(".", spoken = "point") { state.text.insert(".") }
+        for (unit in MetricUnitKeys) Key(unit.label, spoken = unit.spoken) { state.text.insertAfterSpace(unit.label) }
     }
 }
 
@@ -92,7 +98,9 @@ private fun UnitToggle(state: MeasurementFieldState) {
                 selected = state.format.system == choice.system,
                 onClick = { state.switchTo(choice.system) },
                 shape = SegmentedButtonDefaults.itemShape(index, UnitChoices.size),
-                modifier = Modifier.focusProperties { canFocus = false },
+                modifier = Modifier
+                    .focusProperties { canFocus = false }
+                    .semantics { contentDescription = choice.spoken },
             ) {
                 Text(choice.label, maxLines = 1)
             }
@@ -102,7 +110,7 @@ private fun UnitToggle(state: MeasurementFieldState) {
 
 @Composable
 private fun RowScope.DigitKey(state: MeasurementFieldState, digit: Char) {
-    Key(digit.toString()) { state.text.insert(digit.toString()) }
+    Key(digit.toString(), spoken = digit.toString()) { state.text.insert(digit.toString()) }
 }
 
 @Composable
@@ -111,15 +119,17 @@ private fun KeyRow(content: @Composable RowScope.() -> Unit) {
 }
 
 @Composable
-private fun RowScope.Key(label: String, weight: Float = 1f, onClick: () -> Unit) {
-    Key(label, Modifier.weight(weight), onClick)
+private fun RowScope.Key(label: String, weight: Float = 1f, spoken: String, onClick: () -> Unit) {
+    Key(label, spoken, Modifier.weight(weight), onClick)
 }
 
 @Composable
-private fun Key(label: String, modifier: Modifier, onClick: () -> Unit) {
+private fun Key(label: String, spoken: String, modifier: Modifier, onClick: () -> Unit) {
     FilledTonalButton(
         onClick = onClick,
-        modifier = modifier.focusProperties { canFocus = false },
+        modifier = modifier
+            .focusProperties { canFocus = false }
+            .semantics { contentDescription = spoken },
         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
     ) {
         Text(label, maxLines = 1)
@@ -149,6 +159,8 @@ internal fun TextFieldState.deleteBackward() {
 
 internal data class FractionKey(val numerator: Int, val denominator: Int) {
     val label: String get() = "$numerator/$denominator"
+
+    val spoken: String get() = Length.inches(0, numerator.toLong(), denominator.toLong()).spoken(SixtyFourths)
 }
 
 internal class FractionKeys(val front: List<FractionKey>, val scrolling: List<FractionKey>)
@@ -169,14 +181,22 @@ private fun reduced(numerator: Int, denominator: Int): FractionKey {
     return FractionKey(n, d)
 }
 
-private val MetricUnitKeys = listOf("mm", "cm", "m")
+private class UnitKey(val label: String, val spoken: String)
 
-private class UnitChoice(val system: UnitSystem, val label: String)
+private val MetricUnitKeys = listOf(
+    UnitKey("mm", "millimetres"),
+    UnitKey("cm", "centimetres"),
+    UnitKey("m", "metres"),
+)
+
+private class UnitChoice(val system: UnitSystem, val label: String, val spoken: String)
 
 private val UnitChoices = listOf(
-    UnitChoice(UnitSystem.Imperial, "ft-in"),
-    UnitChoice(UnitSystem.Metric, "mm"),
+    UnitChoice(UnitSystem.Imperial, "ft-in", "feet and inches"),
+    UnitChoice(UnitSystem.Metric, "mm", "millimetres"),
 )
+
+private val SixtyFourths = MeasurementFormat(precision = Precision.Fraction(64))
 
 private const val FRONT_DENOMINATOR = 8
 

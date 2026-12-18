@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
@@ -54,6 +55,9 @@ class MeasurementFieldTest {
         val spans = layouts.single().layoutInput.text.spanStyles
         return spans.singleOrNull { it.item.textDecoration == TextDecoration.Underline }?.start
     }
+
+    private fun SemanticsNodeInteraction.stateDescription(): String? =
+        fetchSemanticsNode().config.getOrNull(SemanticsProperties.StateDescription)
 
     private fun SemanticsNodeInteraction.isError(): Boolean =
         fetchSemanticsNode().config.getOrNull(SemanticsProperties.Error) != null
@@ -133,6 +137,16 @@ class MeasurementFieldTest {
         assertNotNull(onNodeWithText("≈ 3 11/16\"").fetchSemanticsNode())
         field().performImeAction()
         onNodeWithText("≈ 3 11/16\"").assertDoesNotExist()
+    }
+
+    @Test
+    fun theFieldSpeaksItsValue() = runComposeUiTest {
+        showFields(mutableListOf())
+        field().performTextInput("99 5/8")
+        assertEquals("8 feet 3 and 5 eighths inches", field().stateDescription())
+        field().performTextReplacement("8' 2 mm")
+        waitForIdle()
+        assertNull(field().stateDescription())
     }
 
     @Test

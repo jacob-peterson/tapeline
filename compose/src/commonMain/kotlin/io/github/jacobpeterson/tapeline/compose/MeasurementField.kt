@@ -15,11 +15,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
 import io.github.jacobpeterson.tapeline.Length
+import io.github.jacobpeterson.tapeline.spoken
 
 @Composable
 public fun MeasurementField(
@@ -35,15 +38,18 @@ public fun MeasurementField(
     val underline = remember(state, errorColor) { ErrorUnderline(state, errorColor) }
     val focus = remember { FocusEdge() }
     val rounded = state.roundedText
+    val spoken = state.value?.spoken(state.format)
 
     OutlinedTextField(
         state = state.text,
-        modifier = modifier.onFocusChanged {
-            if (focus.lost(it.isFocused)) {
-                state.commit()
-                state.value?.let(currentOnCommit)
+        modifier = modifier
+            .onFocusChanged {
+                if (focus.lost(it.isFocused)) {
+                    state.commit()
+                    state.value?.let(currentOnCommit)
+                }
             }
-        },
+            .semantics { if (spoken != null) stateDescription = spoken },
         label = label?.let { { it() } },
         isError = state.error != null,
         supportingText = rounded?.let { { Text("≈ $it") } },
