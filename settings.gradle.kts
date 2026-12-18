@@ -30,7 +30,7 @@ dependencyResolutionManagement {
     }
 }
 
-include(":core", ":compose")
+include(":core", ":compose", ":sample")
 
 // A composite build matches a dependency to a project by group and project
 // name, so this makes "io.github.jacob-peterson:tapeline-core" and
