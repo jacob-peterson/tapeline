@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.androidKotlinMultiplatformLibrary) apply false
     alias(libs.plugins.composeCompiler) apply false
     alias(libs.plugins.composeMultiplatform) apply false
+    alias(libs.plugins.roborazzi) apply false
 }
 
 // Published as io.github.jacob-peterson:tapeline-core and tapeline-compose.
