@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidKotlinMultiplatformLibrary)
+    alias(libs.plugins.dokka)
 }
 
 kotlin {
@@ -26,6 +27,16 @@ kotlin {
     sourceSets {
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+        }
+    }
+}
+
+dokka {
+    dokkaSourceSets.configureEach {
+        includes.from("Module.md")
+        sourceLink {
+            localDirectory = file("src")
+            remoteUrl("https://github.com/jacob-peterson/tapeline/tree/main/core/src")
         }
     }
 }
