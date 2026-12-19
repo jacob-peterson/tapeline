@@ -45,26 +45,28 @@ public fun MeasurementField(
     val rounded = state.roundedText
     val spoken = state.value?.spoken(state.format)
 
-    OutlinedTextField(
-        state = state.text,
-        modifier = modifier
-            .onFocusChanged {
-                if (focus.lost(it.isFocused)) state.commit()
-            }
-            .semantics { if (spoken != null) stateDescription = spoken },
-        label = label?.let { { it() } },
-        isError = state.error != null,
-        supportingText = rounded?.let { { Text("≈ $it") } },
-        outputTransformation = underline,
-        lineLimits = TextFieldLineLimits.SingleLine,
-        keyboardOptions = KeyboardOptions(
-            keyboardType = KeyboardType.Ascii,
-            imeAction = ImeAction.Done,
-            autoCorrectEnabled = false,
-            showKeyboardOnFocus = !useKeypad,
-        ),
-        onKeyboardAction = { focusManager.clearFocus() },
-    )
+    WithoutSoftKeyboard(enabled = useKeypad) {
+        OutlinedTextField(
+            state = state.text,
+            modifier = modifier
+                .onFocusChanged {
+                    if (focus.lost(it.isFocused)) state.commit()
+                }
+                .semantics { if (spoken != null) stateDescription = spoken },
+            label = label?.let { { it() } },
+            isError = state.error != null,
+            supportingText = rounded?.let { { Text("≈ $it") } },
+            outputTransformation = underline,
+            lineLimits = TextFieldLineLimits.SingleLine,
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Ascii,
+                imeAction = ImeAction.Done,
+                autoCorrectEnabled = false,
+                showKeyboardOnFocus = !useKeypad,
+            ),
+            onKeyboardAction = { focusManager.clearFocus() },
+        )
+    }
 }
 
 private class FocusEdge {
