@@ -26,6 +26,10 @@ public final class io/github/jacobpeterson/tapeline/compose/MeasurementFieldStat
 	public static final fun rememberMeasurementFieldState-kWaILSA (Lio/github/jacobpeterson/tapeline/Length;Lio/github/jacobpeterson/tapeline/MeasurementFormat;Landroidx/compose/runtime/Composer;II)Lio/github/jacobpeterson/tapeline/compose/MeasurementFieldState;
 }
 
+public final class io/github/jacobpeterson/tapeline/compose/RulerPickerKt {
+	public static final fun RulerPicker-IQpRTYM (JLkotlin/jvm/functions/Function1;Lkotlin/ranges/ClosedRange;Landroidx/compose/ui/Modifier;Lio/github/jacobpeterson/tapeline/MeasurementFormat;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class io/github/jacobpeterson/tapeline/compose/UnitSwitchKt {
 	public static final fun UnitSwitch (Lio/github/jacobpeterson/tapeline/compose/MeasurementFieldState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
