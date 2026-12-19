@@ -10,9 +10,14 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.unit.dp
@@ -104,6 +109,30 @@ class RulerPickerTest {
         waitForIdle()
 
         assertTrue(haptics.performed.isEmpty())
+    }
+
+    @Test
+    fun screenReadersSeeTheRangeAndHearTheValue() = runComposeUiTest {
+        showRuler(range = Length.Zero..Length.feetAndInches(8))
+
+        val node = onNodeWithTag(RULER).fetchSemanticsNode()
+        val info = node.config[SemanticsProperties.ProgressBarRangeInfo]
+        assertEquals(start.ticks.toFloat(), info.current)
+        assertEquals(0f..Length.feetAndInches(8).ticks.toFloat(), info.range)
+        assertEquals(96 * 16 - 1, info.steps)
+        onNodeWithTag(RULER).assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "2 feet 8 inches"))
+    }
+
+    @Test
+    fun settingProgressLandsOnTheNearestStepInRange() = runComposeUiTest {
+        val value = showRuler(range = Length.Zero..Length.inches(40))
+
+        onNodeWithTag(RULER).performSemanticsAction(SemanticsActions.SetProgress) { it(Length.inches(12, 3, 32).ticks.toFloat()) }
+        assertEquals(Length.inches(12, 1, 8), value())
+
+        onNodeWithTag(RULER).performSemanticsAction(SemanticsActions.SetProgress) { it(Length.inches(90).ticks.toFloat()) }
+        assertEquals(Length.inches(40), value())
+        onNodeWithTag(RULER).assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "3 feet 4 inches"))
     }
 
     private class RecordingHaptics : HapticFeedback {

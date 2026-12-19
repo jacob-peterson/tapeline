@@ -26,6 +26,11 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -37,6 +42,7 @@ import io.github.jacobpeterson.tapeline.Length
 import io.github.jacobpeterson.tapeline.MeasurementFormat
 import io.github.jacobpeterson.tapeline.Precision
 import io.github.jacobpeterson.tapeline.UnitSystem
+import io.github.jacobpeterson.tapeline.spoken
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.ceil
@@ -106,6 +112,17 @@ public fun RulerPicker(
         modifier
             .fillMaxWidth()
             .height(RulerHeight)
+            .semantics {
+                stateDescription = value.spoken(format)
+                progressBarRangeInfo = ProgressBarRangeInfo(value.ticks.toFloat(), lowest..highest, scale.stepsBetween(range))
+                setProgress { target ->
+                    val step = scale.nearestStep(target, range)
+                    settling?.cancel()
+                    position = step.ticks.toFloat()
+                    report(step)
+                    true
+                }
+            }
             .draggable(
                 state = dragState,
                 orientation = Orientation.Horizontal,
@@ -143,6 +160,9 @@ internal class RulerScale(
             else -> step
         }
     }
+
+    fun stepsBetween(range: ClosedRange<Length>): Int =
+        ((range.endInclusive.ticks - range.start.ticks) / stepTicks - 1).coerceIn(0L, Int.MAX_VALUE.toLong()).toInt()
 
     fun visibleDivisions(pixelsPerTick: Float, minSpacing: Float): List<Long> =
         divisions.filter { it * pixelsPerTick >= minSpacing && it % stepTicks == 0L || it == unitTicks }
