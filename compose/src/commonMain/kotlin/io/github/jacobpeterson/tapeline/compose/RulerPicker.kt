@@ -1,5 +1,7 @@
 package io.github.jacobpeterson.tapeline.compose
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.exponentialDecay
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
@@ -14,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -32,6 +35,8 @@ import io.github.jacobpeterson.tapeline.Length
 import io.github.jacobpeterson.tapeline.MeasurementFormat
 import io.github.jacobpeterson.tapeline.Precision
 import io.github.jacobpeterson.tapeline.UnitSystem
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToLong
@@ -50,9 +55,13 @@ public fun RulerPicker(
     var position by remember { mutableFloatStateOf(value.ticks.toFloat()) }
     var dragging by remember { mutableStateOf(false) }
     var reported by remember { mutableStateOf(value) }
+    var settling by remember { mutableStateOf<Job?>(null) }
+    val scope = rememberCoroutineScope()
+    val lowest = range.start.ticks.toFloat()
+    val highest = range.endInclusive.ticks.toFloat()
 
     LaunchedEffect(value) {
-        if (!dragging) position = value.ticks.toFloat()
+        if (!dragging && settling?.isActive != true) position = value.ticks.toFloat()
         reported = value
     }
 
@@ -64,8 +73,20 @@ public fun RulerPicker(
     }
 
     val dragState = rememberDraggableState { delta ->
-        position = (position - delta / pixelsPerTick).coerceIn(range.start.ticks.toFloat(), range.endInclusive.ticks.toFloat())
+        position = (position - delta / pixelsPerTick).coerceIn(lowest, highest)
         report(scale.nearestStep(position, range))
+    }
+
+    suspend fun settle(velocity: Float) {
+        val tape = Animatable(position)
+        tape.updateBounds(lowest, highest)
+        tape.animateDecay(-velocity / pixelsPerTick, exponentialDecay(FlingFriction)) {
+            position = this.value
+            report(scale.nearestStep(position, range))
+        }
+        val step = scale.nearestStep(position, range)
+        tape.animateTo(step.ticks.toFloat()) { position = this.value }
+        report(step)
     }
 
     val colors = MaterialTheme.colorScheme
@@ -79,12 +100,14 @@ public fun RulerPicker(
             .draggable(
                 state = dragState,
                 orientation = Orientation.Horizontal,
-                onDragStarted = { dragging = true },
-                onDragStopped = {
-                    val settled = scale.nearestStep(position, range)
-                    position = settled.ticks.toFloat()
+                startDragImmediately = settling?.isActive == true,
+                onDragStarted = {
+                    settling?.cancel()
+                    dragging = true
+                },
+                onDragStopped = { velocity ->
                     dragging = false
-                    report(settled)
+                    settling = scope.launch { settle(velocity) }
                 },
             ),
     ) {
@@ -192,6 +215,7 @@ private fun MetricRulerPickerPreview() {
     }
 }
 
+private const val FlingFriction = 4f
 private val RulerHeight = 72.dp
 private val InchWidth = 96.dp
 private val CentimetreWidth = 48.dp
