@@ -5,7 +5,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.input.TextFieldState
@@ -18,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
@@ -32,23 +36,32 @@ import io.github.jacobpeterson.tapeline.spoken
 public fun FractionKeypad(
     state: MeasurementFieldState,
     modifier: Modifier = Modifier,
+    contentPadding: PaddingValues = PaddingValues(),
     onDone: () -> Unit = {},
 ) {
     val focusManager = LocalFocusManager.current
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(KeySpacing)) {
-        KeyRow {
+    val direction = LocalLayoutDirection.current
+    val sides = PaddingValues(
+        start = contentPadding.calculateStartPadding(direction),
+        end = contentPadding.calculateEndPadding(direction),
+    )
+    Column(
+        modifier.padding(top = contentPadding.calculateTopPadding(), bottom = contentPadding.calculateBottomPadding()),
+        verticalArrangement = Arrangement.spacedBy(KeySpacing),
+    ) {
+        KeyRow(sides) {
             for (digit in "123") DigitKey(state, digit)
             Key("'", spoken = "feet") { state.text.insert("' ") }
         }
-        KeyRow {
+        KeyRow(sides) {
             for (digit in "456") DigitKey(state, digit)
             Key("\"", spoken = "inches") { state.text.insert("\"") }
         }
-        KeyRow {
+        KeyRow(sides) {
             for (digit in "789") DigitKey(state, digit)
             Key("⌫", spoken = "backspace") { state.text.deleteBackward() }
         }
-        KeyRow {
+        KeyRow(sides) {
             Key("Space", spoken = "space") { state.text.insert(" ") }
             DigitKey(state, '0')
             Key("Done", weight = 2f, spoken = "done") {
@@ -57,24 +70,24 @@ public fun FractionKeypad(
                 onDone()
             }
         }
-        UnitToggle(state)
+        UnitToggle(state, sides)
         when (state.format.system) {
-            UnitSystem.Imperial -> FractionRows(state)
-            UnitSystem.Metric -> MetricRow(state)
+            UnitSystem.Imperial -> FractionRows(state, sides)
+            UnitSystem.Metric -> MetricRow(state, sides)
         }
     }
 }
 
 @Composable
-private fun FractionRows(state: MeasurementFieldState) {
+private fun FractionRows(state: MeasurementFieldState, sides: PaddingValues) {
     val fractions = fractionKeys(state.format.precision.denominator)
-    KeyRow {
+    KeyRow(sides) {
         for (fraction in fractions.front) {
             Key(fraction.label, spoken = fraction.spoken) { state.text.insertAfterSpace(fraction.label) }
         }
     }
     if (fractions.scrolling.isNotEmpty()) {
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(KeySpacing)) {
+        LazyRow(contentPadding = sides, horizontalArrangement = Arrangement.spacedBy(KeySpacing)) {
             items(fractions.scrolling, key = { it.label }) { fraction ->
                 Key(fraction.label, fraction.spoken, Modifier) { state.text.insertAfterSpace(fraction.label) }
             }
@@ -83,16 +96,16 @@ private fun FractionRows(state: MeasurementFieldState) {
 }
 
 @Composable
-private fun MetricRow(state: MeasurementFieldState) {
-    KeyRow {
+private fun MetricRow(state: MeasurementFieldState, sides: PaddingValues) {
+    KeyRow(sides) {
         Key(".", spoken = "point") { state.text.insert(".") }
         for (unit in MetricUnitKeys) Key(unit.label, spoken = unit.spoken) { state.text.insertAfterSpace(unit.label) }
     }
 }
 
 @Composable
-private fun UnitToggle(state: MeasurementFieldState) {
-    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+private fun UnitToggle(state: MeasurementFieldState, sides: PaddingValues) {
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(sides)) {
         UnitChoices.forEachIndexed { index, choice ->
             SegmentedButton(
                 selected = state.format.system == choice.system,
@@ -114,8 +127,8 @@ private fun RowScope.DigitKey(state: MeasurementFieldState, digit: Char) {
 }
 
 @Composable
-private fun KeyRow(content: @Composable RowScope.() -> Unit) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(KeySpacing), content = content)
+private fun KeyRow(sides: PaddingValues, content: @Composable RowScope.() -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(sides), horizontalArrangement = Arrangement.spacedBy(KeySpacing), content = content)
 }
 
 @Composable
