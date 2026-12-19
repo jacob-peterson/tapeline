@@ -15,6 +15,7 @@ import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -45,7 +46,7 @@ class FractionKeypadTest {
     }
 
     private fun key(label: String): SemanticsMatcher =
-        hasText(label) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
+        (hasText(label) or hasContentDescription(label)) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
 
     private fun toggle(label: String): SemanticsMatcher =
         hasText(label) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected)
@@ -105,9 +106,9 @@ class FractionKeypadTest {
     fun backspaceDeletesTheLastCharacter() = runComposeUiTest {
         val state = MeasurementFieldState()
         showKeypad(state)
-        tap("8", "'", "⌫")
+        tap("8", "'", "backspace")
         assertEquals("8'", state.shown)
-        tap("⌫", "⌫", "⌫")
+        tap("backspace", "backspace", "backspace")
         assertEquals("", state.shown)
     }
 
@@ -127,7 +128,7 @@ class FractionKeypadTest {
         val state = MeasurementFieldState()
         showKeypad(state)
         onNode(key("15/16")).assertDoesNotExist()
-        tap("4", "⋮", "15/16")
+        tap("4", "more fractions", "15/16")
         assertEquals("4 15/16", state.shown)
         onNode(key("15/16")).assertDoesNotExist()
     }
@@ -139,7 +140,7 @@ class FractionKeypadTest {
         onNode(key("3/4")).assertExists()
         onNode(key("1/8")).assertDoesNotExist()
         onNode(key("1/16")).assertDoesNotExist()
-        onNode(key("⋮")).assertDoesNotExist()
+        onNode(key("more fractions")).assertDoesNotExist()
     }
 
     @Test
@@ -181,7 +182,7 @@ class FractionKeypadTest {
         assertEquals("2445 mm", state.shown)
         assertEquals(Length.millimetres(2445), state.value)
         state.setValue(null)
-        tap("2", "4", "4", ".", "5", "cm")
+        tap("2", "4", "4", "point", "5", "cm")
         assertEquals("244.5 cm", state.shown)
         assertEquals(Length.millimetres(2445), state.value)
     }
@@ -192,8 +193,8 @@ class FractionKeypadTest {
         onNode(key("5/8")).assertContentDescriptionEquals("5 eighths of an inch")
         onNode(key("'")).assertContentDescriptionEquals("feet")
         onNode(key("\"")).assertContentDescriptionEquals("inches")
-        onNode(key("⌫")).assertContentDescriptionEquals("backspace")
-        onNode(key("⋮")).assertContentDescriptionEquals("more fractions")
+        onNode(key("backspace")).assertExists()
+        onNode(key("more fractions")).assertExists()
         onNode(toggle("ft-in")).assertContentDescriptionEquals("feet and inches")
         val buttons = onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
             .fetchSemanticsNodes()

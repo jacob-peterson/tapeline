@@ -10,11 +10,13 @@ import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
@@ -69,7 +72,7 @@ public fun FractionKeypad(
         }
         KeyRow(sides) {
             for (digit in "789") DigitKey(state, digit)
-            Key("⌫", spoken = "backspace", large = true) { state.text.deleteBackward() }
+            Key("⌫", spoken = "backspace", icon = BackspaceIcon) { state.text.deleteBackward() }
         }
         KeyRow(sides) {
             Key("Space", spoken = "space") { state.text.insert(" ") }
@@ -99,7 +102,7 @@ private fun FractionRows(state: MeasurementFieldState, sides: PaddingValues) {
 private fun RowScope.MoreFractions(state: MeasurementFieldState, fractions: List<FractionKey>) {
     var open by remember { mutableStateOf(false) }
     Box(Modifier.weight(1f)) {
-        Key("⋮", spoken = "more fractions", Modifier.fillMaxWidth(), large = true) { open = true }
+        Key("⋮", spoken = "more fractions", Modifier.fillMaxWidth(), icon = MoreIcon) { open = true }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             Column(
                 Modifier.padding(horizontal = KeySpacing),
@@ -123,7 +126,7 @@ private fun RowScope.MoreFractions(state: MeasurementFieldState, fractions: List
 @Composable
 private fun MetricRow(state: MeasurementFieldState, sides: PaddingValues) {
     KeyRow(sides) {
-        Key(".", spoken = "point") { state.text.insert(".") }
+        Key(".", spoken = "point", icon = DecimalPointIcon) { state.text.insert(".") }
         for (unit in MetricUnitKeys) Key(unit.label, spoken = unit.spoken) { state.text.insertAfterSpace(unit.label) }
     }
 }
@@ -139,12 +142,26 @@ private fun KeyRow(sides: PaddingValues, content: @Composable RowScope.() -> Uni
 }
 
 @Composable
-private fun RowScope.Key(label: String, weight: Float = 1f, spoken: String, large: Boolean = false, onClick: () -> Unit) {
-    Key(label, spoken, Modifier.weight(weight), large, onClick)
+private fun RowScope.Key(
+    label: String,
+    weight: Float = 1f,
+    spoken: String,
+    large: Boolean = false,
+    icon: ImageVector? = null,
+    onClick: () -> Unit,
+) {
+    Key(label, spoken, Modifier.weight(weight), large, icon, onClick)
 }
 
 @Composable
-private fun Key(label: String, spoken: String, modifier: Modifier, large: Boolean = false, onClick: () -> Unit) {
+private fun Key(
+    label: String,
+    spoken: String,
+    modifier: Modifier,
+    large: Boolean = false,
+    icon: ImageVector? = null,
+    onClick: () -> Unit,
+) {
     FilledTonalButton(
         onClick = onClick,
         modifier = modifier
@@ -153,7 +170,11 @@ private fun Key(label: String, spoken: String, modifier: Modifier, large: Boolea
             .semantics { contentDescription = spoken },
         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
     ) {
-        Text(label, maxLines = 1, fontSize = if (large) LargeKeyText else TextUnit.Unspecified)
+        if (icon != null) {
+            Icon(icon, contentDescription = null, modifier = Modifier.size(IconSize))
+        } else {
+            Text(label, maxLines = 1, fontSize = if (large) LargeKeyText else TextUnit.Unspecified)
+        }
     }
 }
 
@@ -223,3 +244,5 @@ private val KeySpacing = 6.dp
 private val LargeKeyText = 24.sp
 
 private val KeyHeight = 40.dp
+
+private val IconSize = 22.dp
