@@ -10,6 +10,7 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsSelected
@@ -154,6 +155,21 @@ class FractionKeypadTest {
         onNode(toggle("ft-in")).performClick()
         assertEquals("8' 3 5/8\"", state.shown)
         onNode(key("5/8")).assertExists()
+    }
+
+    @Test
+    fun aUnitSwitchOutsideTheKeypadSwitchesTheField() = runComposeUiTest {
+        val state = MeasurementFieldState(wall)
+        setContent {
+            Column {
+                UnitSwitch(state)
+                FractionKeypad(state, unitSwitch = false)
+            }
+        }
+        onAllNodes(toggle("mm")).assertCountEquals(1)
+        onNode(toggle("mm")).performClick()
+        assertEquals("2530 mm", state.shown)
+        onNode(key("cm")).assertExists()
     }
 
     @Test

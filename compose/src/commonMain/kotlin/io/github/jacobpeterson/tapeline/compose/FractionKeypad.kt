@@ -13,9 +13,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -37,6 +34,7 @@ public fun FractionKeypad(
     state: MeasurementFieldState,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(),
+    unitSwitch: Boolean = true,
     onDone: () -> Unit = {},
 ) {
     val focusManager = LocalFocusManager.current
@@ -70,7 +68,7 @@ public fun FractionKeypad(
                 onDone()
             }
         }
-        UnitToggle(state, sides)
+        if (unitSwitch) UnitSwitch(state, Modifier.fillMaxWidth().padding(sides))
         when (state.format.system) {
             UnitSystem.Imperial -> FractionRows(state, sides)
             UnitSystem.Metric -> MetricRow(state, sides)
@@ -100,24 +98,6 @@ private fun MetricRow(state: MeasurementFieldState, sides: PaddingValues) {
     KeyRow(sides) {
         Key(".", spoken = "point") { state.text.insert(".") }
         for (unit in MetricUnitKeys) Key(unit.label, spoken = unit.spoken) { state.text.insertAfterSpace(unit.label) }
-    }
-}
-
-@Composable
-private fun UnitToggle(state: MeasurementFieldState, sides: PaddingValues) {
-    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(sides)) {
-        UnitChoices.forEachIndexed { index, choice ->
-            SegmentedButton(
-                selected = state.format.system == choice.system,
-                onClick = { state.switchTo(choice.system) },
-                shape = SegmentedButtonDefaults.itemShape(index, UnitChoices.size),
-                modifier = Modifier
-                    .focusProperties { canFocus = false }
-                    .semantics { contentDescription = choice.spoken },
-            ) {
-                Text(choice.label, maxLines = 1)
-            }
-        }
     }
 }
 
@@ -200,13 +180,6 @@ private val MetricUnitKeys = listOf(
     UnitKey("mm", "millimetres"),
     UnitKey("cm", "centimetres"),
     UnitKey("m", "metres"),
-)
-
-private class UnitChoice(val system: UnitSystem, val label: String, val spoken: String)
-
-private val UnitChoices = listOf(
-    UnitChoice(UnitSystem.Imperial, "ft-in", "feet and inches"),
-    UnitChoice(UnitSystem.Metric, "mm", "millimetres"),
 )
 
 private val SixtyFourths = MeasurementFormat(precision = Precision.Fraction(64))

@@ -1,5 +1,5 @@
 public final class io/github/jacobpeterson/tapeline/compose/FractionKeypadKt {
-	public static final fun FractionKeypad (Lio/github/jacobpeterson/tapeline/compose/MeasurementFieldState;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/layout/PaddingValues;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun FractionKeypad (Lio/github/jacobpeterson/tapeline/compose/MeasurementFieldState;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/layout/PaddingValues;ZLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class io/github/jacobpeterson/tapeline/compose/MeasurementFieldKt {
@@ -24,5 +24,9 @@ public final class io/github/jacobpeterson/tapeline/compose/MeasurementFieldStat
 
 public final class io/github/jacobpeterson/tapeline/compose/MeasurementFieldStateKt {
 	public static final fun rememberMeasurementFieldState-kWaILSA (Lio/github/jacobpeterson/tapeline/Length;Lio/github/jacobpeterson/tapeline/MeasurementFormat;Landroidx/compose/runtime/Composer;II)Lio/github/jacobpeterson/tapeline/compose/MeasurementFieldState;
+}
+
+public final class io/github/jacobpeterson/tapeline/compose/UnitSwitchKt {
+	public static final fun UnitSwitch (Lio/github/jacobpeterson/tapeline/compose/MeasurementFieldState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
