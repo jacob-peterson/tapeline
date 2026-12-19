@@ -18,6 +18,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -31,6 +36,7 @@ import io.github.jacobpeterson.tapeline.UnitSystem
 import io.github.jacobpeterson.tapeline.compose.FractionKeypad
 import io.github.jacobpeterson.tapeline.compose.MeasurementField
 import io.github.jacobpeterson.tapeline.compose.MeasurementFieldState
+import io.github.jacobpeterson.tapeline.compose.RulerPicker
 import io.github.jacobpeterson.tapeline.compose.rememberMeasurementFieldState
 import io.github.jacobpeterson.tapeline.format
 import io.github.jacobpeterson.tapeline.spoken
@@ -56,6 +62,7 @@ fun SampleScreen(modifier: Modifier = Modifier) {
         Text("Tapeline", style = MaterialTheme.typography.headlineMedium)
         MeasurementField(state, Modifier.fillMaxWidth(), label = { Text("Length") })
         FractionKeypad(state)
+        Ruler(state)
         Readout(state)
         Setting("Units") { Choices(SystemChoices, state.format.system) { state.switchTo(it) } }
         when (state.format.system) {
@@ -77,6 +84,18 @@ fun SampleScreen(modifier: Modifier = Modifier) {
             }
         }
     }
+}
+
+@Composable
+private fun Ruler(state: MeasurementFieldState) {
+    var lastValid by remember { mutableStateOf(state.value ?: Length.Zero) }
+    LaunchedEffect(state.value) { state.value?.let { lastValid = it } }
+    RulerPicker(
+        value = (state.value ?: lastValid).coerceIn(RulerRange),
+        onValueChange = state::setValue,
+        range = RulerRange,
+        format = state.format,
+    )
 }
 
 @Composable
@@ -116,6 +135,8 @@ private fun <T> Choices(choices: List<Choice<T>>, selected: T, onSelect: (T) -> 
 private fun MeasurementFieldState.update(change: MeasurementFormat.() -> MeasurementFormat) {
     format = format.change()
 }
+
+private val RulerRange = Length.Zero..Length.feetAndInches(20)
 
 private class Choice<T>(val value: T, val label: String)
 
