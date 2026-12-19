@@ -53,6 +53,15 @@ jobs:
           path: "**/build/reports/tests/"
           if-no-files-found: ignore
 
+      - name: Build the API docs
+        run: ./gradlew :dokkaGenerate
+
+      - name: Upload the API docs
+        uses: actions/upload-artifact@v7
+        with:
+          name: api-docs
+          path: build/dokka/html/
+
       - name: Build the web sample
         run: ./gradlew :sample:wasmJsBrowserDistribution
 
