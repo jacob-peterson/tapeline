@@ -1,6 +1,7 @@
 package io.github.jacobpeterson.tapeline.compose
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -9,12 +10,16 @@ import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.platform.LocalFocusManager
@@ -83,11 +88,30 @@ private fun FractionRows(state: MeasurementFieldState, sides: PaddingValues) {
         for (fraction in fractions.front) {
             Key(fraction.label, spoken = fraction.spoken) { state.text.insertAfterSpace(fraction.label) }
         }
+        if (fractions.more.isNotEmpty()) MoreFractions(state, fractions.more)
     }
-    if (fractions.scrolling.isNotEmpty()) {
-        LazyRow(contentPadding = sides, horizontalArrangement = Arrangement.spacedBy(KeySpacing)) {
-            items(fractions.scrolling, key = { it.label }) { fraction ->
-                Key(fraction.label, fraction.spoken, Modifier) { state.text.insertAfterSpace(fraction.label) }
+}
+
+@Composable
+private fun RowScope.MoreFractions(state: MeasurementFieldState, fractions: List<FractionKey>) {
+    var open by remember { mutableStateOf(false) }
+    Box(Modifier.weight(1f)) {
+        Key("⋮", spoken = "more fractions", Modifier.fillMaxWidth()) { open = true }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            Column(
+                Modifier.padding(horizontal = KeySpacing),
+                verticalArrangement = Arrangement.spacedBy(KeySpacing),
+            ) {
+                for (row in fractions.chunked(MORE_COLUMNS)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(KeySpacing)) {
+                        for (fraction in row) {
+                            Key(fraction.label, fraction.spoken, Modifier.width(MoreKeyWidth)) {
+                                state.text.insertAfterSpace(fraction.label)
+                                open = false
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -156,12 +180,12 @@ internal data class FractionKey(val numerator: Int, val denominator: Int) {
     val spoken: String get() = Length.inches(0, numerator.toLong(), denominator.toLong()).spoken(SixtyFourths)
 }
 
-internal class FractionKeys(val front: List<FractionKey>, val scrolling: List<FractionKey>)
+internal class FractionKeys(val front: List<FractionKey>, val more: List<FractionKey>)
 
 internal fun fractionKeys(denominator: Int): FractionKeys {
     val all = (1 until denominator).map { reduced(it, denominator) }
-    val (front, scrolling) = all.partition { it.denominator <= FRONT_DENOMINATOR }
-    return FractionKeys(front, scrolling)
+    val (front, more) = all.partition { it.denominator <= FRONT_DENOMINATOR }
+    return FractionKeys(front, more)
 }
 
 private fun reduced(numerator: Int, denominator: Int): FractionKey {
@@ -185,5 +209,9 @@ private val MetricUnitKeys = listOf(
 private val SixtyFourths = MeasurementFormat(precision = Precision.Fraction(64))
 
 private const val FRONT_DENOMINATOR = 8
+
+private const val MORE_COLUMNS = 4
+
+private val MoreKeyWidth = 64.dp
 
 private val KeySpacing = 6.dp

@@ -18,7 +18,6 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.runComposeUiTest
 import io.github.jacobpeterson.tapeline.Length
@@ -124,13 +123,13 @@ class FractionKeypadTest {
     }
 
     @Test
-    fun sixteenthsScrollIntoView() = runComposeUiTest {
+    fun sixteenthsWaitBehindTheMoreKey() = runComposeUiTest {
         val state = MeasurementFieldState()
         showKeypad(state)
-        onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange))
-            .performScrollToNode(key("15/16"))
-        tap("4", "15/16")
+        onNode(key("15/16")).assertDoesNotExist()
+        tap("4", "⋮", "15/16")
         assertEquals("4 15/16", state.shown)
+        onNode(key("15/16")).assertDoesNotExist()
     }
 
     @Test
@@ -140,6 +139,7 @@ class FractionKeypadTest {
         onNode(key("3/4")).assertExists()
         onNode(key("1/8")).assertDoesNotExist()
         onNode(key("1/16")).assertDoesNotExist()
+        onNode(key("⋮")).assertDoesNotExist()
     }
 
     @Test
@@ -193,6 +193,7 @@ class FractionKeypadTest {
         onNode(key("'")).assertContentDescriptionEquals("feet")
         onNode(key("\"")).assertContentDescriptionEquals("inches")
         onNode(key("⌫")).assertContentDescriptionEquals("backspace")
+        onNode(key("⋮")).assertContentDescriptionEquals("more fractions")
         onNode(toggle("ft-in")).assertContentDescriptionEquals("feet and inches")
         val buttons = onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
             .fetchSemanticsNodes()
@@ -211,16 +212,16 @@ class FractionKeypadTest {
     fun eighthsComeFirstAndFinerFractionsScroll() {
         val sixteenths = fractionKeys(16)
         assertEquals(listOf("1/8", "1/4", "3/8", "1/2", "5/8", "3/4", "7/8"), sixteenths.front.map { it.label })
-        assertEquals((1..15 step 2).map { "$it/16" }, sixteenths.scrolling.map { it.label })
+        assertEquals((1..15 step 2).map { "$it/16" }, sixteenths.more.map { it.label })
 
         val halves = fractionKeys(2)
         assertEquals(listOf("1/2"), halves.front.map { it.label })
-        assertEquals(emptyList(), halves.scrolling)
+        assertEquals(emptyList(), halves.more)
 
         val sixtyFourths = fractionKeys(64)
         assertEquals(7, sixtyFourths.front.size)
-        assertEquals(listOf("1/64", "1/32", "3/64", "1/16"), sixtyFourths.scrolling.take(4).map { it.label })
-        assertEquals(56, sixtyFourths.scrolling.size)
+        assertEquals(listOf("1/64", "1/32", "3/64", "1/16"), sixtyFourths.more.take(4).map { it.label })
+        assertEquals(56, sixtyFourths.more.size)
     }
 
     private companion object {
