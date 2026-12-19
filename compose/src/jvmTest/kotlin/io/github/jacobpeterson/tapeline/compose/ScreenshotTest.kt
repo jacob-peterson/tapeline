@@ -48,6 +48,23 @@ class ScreenshotTest {
     @Test
     fun metricKeypadDark() = capture("keypad-metric-dark", dark = true) { Keypad(UnitSystem.Metric) }
 
+    @Test
+    fun rulerLight() = capture("ruler-light", dark = false) { Rulers() }
+
+    @Test
+    fun rulerDark() = capture("ruler-dark", dark = true) { Rulers() }
+
+    @Composable
+    private fun Rulers() {
+        RulerPicker(Length.inches(32, 3, 8), {}, Length.Zero..Length.feetAndInches(8))
+        RulerPicker(
+            Length.millimetres(812),
+            {},
+            Length.Zero..Length.millimetres(2440),
+            format = MeasurementFormat(system = UnitSystem.Metric),
+        )
+    }
+
     @Composable
     private fun Fields() {
         MeasurementField(
