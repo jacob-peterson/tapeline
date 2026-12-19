@@ -23,7 +23,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -65,6 +67,13 @@ public fun RulerPicker(
         reported = value
     }
 
+    val haptics = LocalHapticFeedback.current
+    fun moveTo(ticks: Float) {
+        val crossed = floor(ticks / scale.unitTicks) != floor(position / scale.unitTicks)
+        position = ticks
+        if (crossed) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+    }
+
     fun report(length: Length) {
         if (length != reported) {
             reported = length
@@ -73,7 +82,7 @@ public fun RulerPicker(
     }
 
     val dragState = rememberDraggableState { delta ->
-        position = (position - delta / pixelsPerTick).coerceIn(lowest, highest)
+        moveTo((position - delta / pixelsPerTick).coerceIn(lowest, highest))
         report(scale.nearestStep(position, range))
     }
 
@@ -81,11 +90,11 @@ public fun RulerPicker(
         val tape = Animatable(position)
         tape.updateBounds(lowest, highest)
         tape.animateDecay(-velocity / pixelsPerTick, exponentialDecay(FlingFriction)) {
-            position = this.value
+            moveTo(this.value)
             report(scale.nearestStep(position, range))
         }
         val step = scale.nearestStep(position, range)
-        tape.animateTo(step.ticks.toFloat()) { position = this.value }
+        tape.animateTo(step.ticks.toFloat()) { moveTo(this.value) }
         report(step)
     }
 
