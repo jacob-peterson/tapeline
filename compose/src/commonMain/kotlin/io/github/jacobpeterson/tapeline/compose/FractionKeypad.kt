@@ -10,13 +10,15 @@ import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,6 +33,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -246,3 +249,19 @@ private val LargeKeyText = 24.sp
 private val KeyHeight = 40.dp
 
 private val IconSize = 22.dp
+
+@Preview(widthDp = 360)
+@Composable
+private fun FractionKeypadPreview() {
+    MaterialTheme {
+        Surface { FractionKeypad(rememberMeasurementFieldState(Length.feetAndInches(8, 3, 5, 8))) }
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun MetricKeypadPreview() {
+    MaterialTheme {
+        Surface { FractionKeypad(rememberMeasurementFieldState(Length.millimetres(2445), MeasurementFormat(system = UnitSystem.Metric))) }
+    }
+}

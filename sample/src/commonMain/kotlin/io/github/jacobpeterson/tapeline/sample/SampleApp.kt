@@ -20,6 +20,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.jacobpeterson.tapeline.ImperialStyle
 import io.github.jacobpeterson.tapeline.Length
@@ -137,3 +138,7 @@ private val MetricUnitChoices = listOf(
     Choice(MetricUnit.Centimetres, "cm"),
     Choice(MetricUnit.Metres, "m"),
 )
+
+@Preview(widthDp = 420, heightDp = 900)
+@Composable
+private fun SampleAppPreview() = SampleApp()

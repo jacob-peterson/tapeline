@@ -3,6 +3,9 @@ package io.github.jacobpeterson.tapeline.compose
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
@@ -14,6 +17,7 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
 import io.github.jacobpeterson.tapeline.Length
 import io.github.jacobpeterson.tapeline.LengthParser
 import io.github.jacobpeterson.tapeline.LengthUnit
@@ -114,3 +118,12 @@ private fun MeasurementFormat.parseOptions(): ParseOptions = ParseOptions(
     metricPrecision = metricPrecision,
     bareUnit = if (system == UnitSystem.Metric) LengthUnit.Millimetres else LengthUnit.Inches,
 )
+
+@Preview
+@Composable
+private fun RememberedStatePreview() {
+    val state = rememberMeasurementFieldState(Length.feetAndInches(8, 3, 5, 8))
+    MaterialTheme {
+        Surface { Text(state.text.text.toString()) }
+    }
+}

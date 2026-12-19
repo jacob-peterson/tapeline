@@ -38,6 +38,7 @@ kotlin {
             api(libs.compose.foundation)
             api(libs.compose.ui)
             implementation(libs.compose.material3)
+            implementation(libs.compose.ui.tooling.preview)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

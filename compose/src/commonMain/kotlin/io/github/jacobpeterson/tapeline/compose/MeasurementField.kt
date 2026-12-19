@@ -1,11 +1,13 @@
 package io.github.jacobpeterson.tapeline.compose
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldBuffer
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -22,6 +24,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.tooling.preview.Preview
 import io.github.jacobpeterson.tapeline.Length
 import io.github.jacobpeterson.tapeline.spoken
 
@@ -83,5 +86,21 @@ private class ErrorUnderline(
         val index = state.error?.index ?: return
         val start = index.coerceAtMost(length - 1)
         if (start >= 0) addStyle(SpanStyle(color = color, textDecoration = TextDecoration.Underline), start, length)
+    }
+}
+
+@Preview(widthDp = 320)
+@Composable
+private fun MeasurementFieldPreview() {
+    MaterialTheme {
+        Surface {
+            Column {
+                MeasurementField(rememberMeasurementFieldState(Length.feetAndInches(8, 3, 5, 8)), label = { Text("Width") })
+                MeasurementField(
+                    remember { MeasurementFieldState().apply { text.edit { append("8' 2 mm") } } },
+                    label = { Text("Height") },
+                )
+            }
+        }
     }
 }

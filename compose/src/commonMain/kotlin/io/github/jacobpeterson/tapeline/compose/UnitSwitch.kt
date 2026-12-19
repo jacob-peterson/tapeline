@@ -1,14 +1,17 @@
 package io.github.jacobpeterson.tapeline.compose
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.Preview
 import io.github.jacobpeterson.tapeline.UnitSystem
 
 @Composable
@@ -36,3 +39,11 @@ private val UnitChoices = listOf(
     UnitChoice(UnitSystem.Imperial, "ft-in", "feet and inches"),
     UnitChoice(UnitSystem.Metric, "mm", "millimetres"),
 )
+
+@Preview
+@Composable
+private fun UnitSwitchPreview() {
+    MaterialTheme {
+        Surface { UnitSwitch(rememberMeasurementFieldState()) }
+    }
+}

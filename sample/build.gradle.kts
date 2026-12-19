@@ -20,6 +20,7 @@ kotlin {
         commonMain.dependencies {
             implementation(project(":tapeline-compose"))
             implementation(libs.compose.material3)
+            implementation(libs.compose.ui.tooling.preview)
         }
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)
