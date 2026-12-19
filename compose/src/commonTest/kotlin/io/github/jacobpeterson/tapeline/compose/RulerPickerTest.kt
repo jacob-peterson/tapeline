@@ -20,9 +20,12 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.dp
 import io.github.jacobpeterson.tapeline.Length
 import io.github.jacobpeterson.tapeline.MeasurementFormat
+import io.github.jacobpeterson.tapeline.UnitSystem
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -109,6 +112,30 @@ class RulerPickerTest {
         waitForIdle()
 
         assertTrue(haptics.performed.isEmpty())
+    }
+
+    @Test
+    fun aFlingCarriesPastTheFingerAndSettlesOnAStep() = runComposeUiTest {
+        val value = showRuler()
+        val oneInch = with(density) { 96.dp.toPx() }
+
+        onNodeWithTag(RULER).performTouchInput { swipeLeft(startX = centerX + oneInch / 2, endX = centerX - oneInch / 2, durationMillis = 60) }
+        waitForIdle()
+
+        assertTrue(value() > start + Length.inches(1))
+        assertEquals(0L, value().ticks % sixteenth.ticks)
+        assertEquals(value().ticks.toFloat(), onNodeWithTag(RULER).fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo].current)
+    }
+
+    @Test
+    fun aMetricTapeSettlesOnAWholeMillimetre() = runComposeUiTest {
+        val value = showRuler(initial = Length.millimetres(800), format = MeasurementFormat(system = UnitSystem.Metric))
+
+        onNodeWithTag(RULER).performTouchInput { swipeRight(startX = centerX - 37f, endX = centerX + 37f, durationMillis = 80) }
+        waitForIdle()
+
+        assertTrue(value() < Length.millimetres(800))
+        assertEquals(0L, value().ticks % Length.TICKS_PER_MM)
     }
 
     @Test
