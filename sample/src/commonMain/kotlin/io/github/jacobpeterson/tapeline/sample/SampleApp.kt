@@ -87,7 +87,7 @@ fun SampleScreen(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Ruler(state: MeasurementFieldState) {
+internal fun Ruler(state: MeasurementFieldState) {
     var lastValid by remember { mutableStateOf(state.value ?: Length.Zero) }
     LaunchedEffect(state.value) { state.value?.let { lastValid = it } }
     RulerPicker(
