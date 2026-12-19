@@ -1,21 +1,75 @@
 # Tapeline
 
 [![CI](https://github.com/jacob-peterson/tapeline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jacob-peterson/tapeline/actions/workflows/ci.yml)
+![Kotlin](https://img.shields.io/badge/kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white)
+![Android](https://img.shields.io/badge/platform-android-3DDC84)
+![iOS](https://img.shields.io/badge/platform-ios-000000)
+![Desktop](https://img.shields.io/badge/platform-jvm-DB413D)
+![Web](https://img.shields.io/badge/platform-wasm-654FF0)
+[![Licence](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 
 Type and pick lengths the way people measure them, in Compose Multiplatform.
+
+<img src="docs/media/tapeline.gif" width="360" alt="Typing 8' 3 5/8 on the fraction keypad in five taps, then dragging the ruler, which settles on 8' 5 3/16 and updates the field and its spoken text">
 
 Tapeline is a Kotlin Multiplatform library for entering lengths like
 `8' 3 5/8"`, `99.625"` or `2445 mm`. It has an exact length type, a parser
 and formatter that round to the precision you choose (1/16" by default), a
-measurement field and a fraction keypad, with imperial and metric units. A
-ruler picker is on the way.
+measurement field, a fraction keypad and a ruler picker, with imperial and
+metric units.
 
 ## Status
 
-Early development. `tapeline-core` and the field and keypad in
-`tapeline-compose` are built and tested; the ruler picker is next. Nothing is
-published to Maven Central yet, and the API may change before 1.0. The first
-release, 0.1.0, is planned for Maven Central once the ruler is done.
+`tapeline-core` and `tapeline-compose` are built and tested on every target.
+0.1.0 is not on Maven Central yet; its release is planned once publishing is
+set up. The API may change in any minor version before 1.0.
+
+## Installation
+
+Once 0.1.0 is on Maven Central, add it to `commonMain` in a Compose
+Multiplatform project:
+
+```kotlin
+implementation("io.github.jacob-peterson:tapeline-compose:0.1.0")
+```
+
+For parsing and formatting with no UI, `tapeline-core` alone has no
+dependencies beyond the Kotlin standard library:
+
+```kotlin
+implementation("io.github.jacob-peterson:tapeline-core:0.1.0")
+```
+
+## Quick start
+
+Everything is in the `io.github.jacobpeterson.tapeline` package, and the
+Compose UI in `io.github.jacobpeterson.tapeline.compose`. A field with its
+keypad and a ruler:
+
+```kotlin
+@Composable
+fun WallWidth(onWidth: (Length?) -> Unit) {
+    val state = rememberMeasurementFieldState(initial = Length.feetAndInches(8, 3, 5, 8))
+
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        MeasurementField(state, label = { Text("Wall width") }, onCommit = onWidth)
+        FractionKeypad(state)
+        RulerPicker(
+            value = state.value ?: Length.Zero,
+            onValueChange = state::setValue,
+            range = Length.Zero..Length.feetAndInches(20),
+            format = state.format,
+        )
+    }
+}
+```
+
+Parsing and formatting with no UI:
+
+```kotlin
+val width = (LengthParser.parse("99.625\"") as ParseResult.Valid).length
+println(width.format())  // 8' 3 5/8"
+```
 
 ## Screenshots
 
@@ -24,11 +78,10 @@ release, 0.1.0, is planned for Maven Central once the ruler is done.
 | Field | <img src="compose/screenshots/field-light.png" width="300" alt="A width field showing 3 21/32 with the hint ≈ 3 11/16, and a height field with 8' 2 mm underlined from mm"> | <img src="compose/screenshots/field-dark.png" width="300" alt="The same fields in the dark theme"> |
 | Keypad | <img src="compose/screenshots/keypad-light.png" width="300" alt="A field showing 8' 3 5/8 above the keypad with digit, foot, inch and fraction keys"> | <img src="compose/screenshots/keypad-dark.png" width="300" alt="The same keypad in the dark theme"> |
 | Metric | <img src="compose/screenshots/keypad-metric-light.png" width="300" alt="A field showing 2530 mm above the keypad with point, mm, cm and m keys"> | <img src="compose/screenshots/keypad-metric-dark.png" width="300" alt="The same metric keypad in the dark theme"> |
+| Ruler | <img src="compose/screenshots/ruler-light.png" width="300" alt="An inch ruler at 32 3/8 with sixteenth ticks, above a centimetre ruler at 81.2 cm with millimetre ticks"> | <img src="compose/screenshots/ruler-dark.png" width="300" alt="The same rulers in the dark theme"> |
 
 These are the Roborazzi images CI checks on every push. CI renders them on
-Linux, so recording them on macOS or Windows gives different fonts. To run
-the sample app, use `./gradlew :sample:run` for desktop or
-`./gradlew :sample:wasmJsBrowserDevelopmentRun` for the web.
+Linux, so recording them on macOS or Windows gives different fonts.
 
 ## Features
 
@@ -46,8 +99,9 @@ the sample app, use `./gradlew :sample:run` for desktop or
   when an entry was rounded, and underlines from the error position.
 - **FractionKeypad:** digit, foot, inch and fraction keys, so `8' 3 5/8"`
   takes five taps, with a switch to metric.
-- **RulerPicker (planned):** a tape you drag, which settles on the nearest
-  precision step.
+- **RulerPicker:** a tape you drag or fling, which settles on the nearest
+  precision step, ticks on each whole inch, and steps with TalkBack and
+  VoiceOver.
 
 ## Modules
 
@@ -134,14 +188,25 @@ These are the inputs the parser accepts, shown rounded to 1/16".
 - Any value already on the precision grid survives a round trip: parsing its
   formatted text gives it back exactly.
 
-## Roadmap
+## Sample app and API docs
 
-1. Core: the `Length` type, then the parser and formatter, with tests on
-   every target.
-2. Compose: `MeasurementField` and `FractionKeypad`, plus a desktop and web
-   sample app.
-3. `RulerPicker`, API docs and a live web demo.
-4. 0.1.0 on Maven Central.
+The sample is one screen with the field, keypad and ruler, and switches for
+units, precision and style:
+
+```bash
+./gradlew :sample:run                          # desktop
+./gradlew :sample:wasmJsBrowserDevelopmentRun  # web
+```
+
+The API docs for both modules build into `build/dokka/html`:
+
+```bash
+./gradlew :dokkaGenerate
+```
+
+A live web demo and the API docs will be on GitHub Pages from the first
+release. The GIF above comes from `./gradlew :sample:readmeGif`, which needs
+ffmpeg.
 
 ## Used in
 
