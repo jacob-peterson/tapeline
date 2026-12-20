@@ -5,9 +5,11 @@ All notable changes to Tapeline are recorded here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until 1.0, a
 minor version may change the public API.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-20
 
-The first version, not yet published to Maven Central.
+The first version, published to Maven Central as
+`io.github.jacob-peterson:tapeline-core` and
+`io.github.jacob-peterson:tapeline-compose`.
 
 ### Added
 
@@ -46,4 +48,4 @@ The first version, not yet published to Maven Central.
   VoiceOver.
 - Targets: Android, iosArm64, iosSimulatorArm64, JVM desktop and Wasm.
 
-[0.1.0]: https://github.com/jacob-peterson/tapeline/commits/main
+[0.1.0]: https://github.com/jacob-peterson/tapeline/releases/tag/v0.1.0
