@@ -6,13 +6,13 @@ plugins {
     alias(libs.plugins.composeCompiler) apply false
     alias(libs.plugins.composeMultiplatform) apply false
     alias(libs.plugins.roborazzi) apply false
+    alias(libs.plugins.mavenPublish) apply false
     alias(libs.plugins.dokka)
 }
 
-// Published as io.github.jacob-peterson:tapeline-core and tapeline-compose.
 allprojects {
-    group = "io.github.jacob-peterson"
-    version = "0.1.0-SNAPSHOT"
+    group = property("GROUP")!!
+    version = property("VERSION_NAME")!!
 }
 
 dependencies {

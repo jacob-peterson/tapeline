@@ -7,6 +7,7 @@ agp = "9.5.3"
 kotlinx-coroutines = "1.11.0"
 roborazzi = "1.82.0"
 dokka = "2.3.1"
+maven-publish = "0.37.0"
 
 android-compileSdk = "37"
 # Compose 1.13 needs the 37.1 SDK in libraries that use it.
@@ -31,3 +32,4 @@ composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "compose-mu
 androidKotlinMultiplatformLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
 roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+mavenPublish = { id = "com.vanniktech.maven.publish", version.ref = "maven-publish" }
