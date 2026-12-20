@@ -1,10 +1,12 @@
 name: Pages
 
-# The web sample at the site root and the API docs under /api, rebuilt for
-# each release tag or by hand.
+# The web sample at the site root and the API docs under /api, rebuilt after
+# each successful release or by hand. A workflow_run runs on main, the only
+# ref the github-pages environment accepts, so a tag never deploys directly.
 on:
-  push:
-    tags: ["v*"]
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +19,7 @@ concurrency:
 jobs:
   build:
     name: Build the site
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
